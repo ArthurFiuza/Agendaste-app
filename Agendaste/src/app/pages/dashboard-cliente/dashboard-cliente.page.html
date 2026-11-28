@@ -4,11 +4,13 @@
     <!-- Cabeçalho: Saudação e Foto de Perfil -->
     <div class="header-section">
       <div class="user-greeting">
-        <h1>Olá, Cliente</h1>
-        <p>Você tem 1 agendamento próximo</p>
+        <h1>Olá, {{ primeiroNome() }}</h1>
+        <p *ngIf="qtdProximos() === 0">Você não possui agendamentos próximos</p>
+        <p *ngIf="qtdProximos() === 1">Você tem 1 agendamento próximo</p>
+        <p *ngIf="qtdProximos() > 1">Você tem {{ qtdProximos() }} agendamentos próximos</p>
       </div>
       <ion-avatar class="user-avatar" (click)="navegar('/perfil-cliente')" aria-label="Ir para perfil">
-        <img src="assets/images/user-avatar.png" alt="Foto de perfil" />
+        <div class="avatar-iniciais" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #e0e7ff; color: #4338ca; font-weight: 700; border-radius: 50%;">{{ iniciais() }}</div>
       </ion-avatar>
     </div>
 
@@ -16,25 +18,34 @@
     <div class="section-container">
       <h2 class="section-title">Próximo Compromisso</h2>
       
-      <div class="appointment-card" (click)="verDetalhes()" role="button" tabindex="0">
+      <div class="appointment-card" *ngIf="proximoAgendamento()" (click)="verDetalhes()" role="button" tabindex="0">
         <div class="card-top">
           <div class="doctor-info">
-            <h3>Dr. Marcos Silva</h3>
-            <p>Cardiologista</p>
+            <h3>{{ proximoAgendamento()!.profissional }}</h3>
+            <p>{{ proximoAgendamento()!.especialidade }}</p>
           </div>
-          <span class="appointment-type-badge">Consulta</span>
+          <span class="appointment-type-badge">{{ proximoAgendamento()!.servico }}</span>
         </div>
 
         <div class="card-bottom">
           <div class="info-item">
             <ion-icon name="calendar-outline"></ion-icon>
-            <span>Domingo, 18 de Outubro</span>
+            <span>{{ formatarDataExtenso(proximoAgendamento()!.data) }}</span>
           </div>
           <div class="info-item">
             <ion-icon name="time-outline"></ion-icon>
-            <span>09:15</span>
+            <span>{{ proximoAgendamento()!.horario }}</span>
           </div>
         </div>
+      </div>
+
+      <div class="sem-agendamento-card" *ngIf="!proximoAgendamento() && !carregando()" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px 16px; text-align: center; color: #64748b;">
+        <p style="margin: 0; font-size: 14px; font-weight: 500;">Nenhum agendamento futuro no momento.</p>
+        <span style="display: block; font-size: 12px; color: #94a3b8; margin-top: 6px;">Quando um profissional agendar um horário com você, ele aparecerá aqui.</span>
+      </div>
+
+      <div class="sem-agendamento-card" *ngIf="carregando()" style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px 16px; text-align: center; color: #64748b;">
+        <p style="margin: 0; font-size: 14px;">Carregando seus compromissos...</p>
       </div>
     </div>
 

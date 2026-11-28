@@ -8,8 +8,8 @@
 
     <!-- Identificação do Utilizador -->
     <div class="profile-header">
-      <h2 class="user-name">Ana Costa</h2>
-      <p class="member-since">Cliente desde Março 2024</p>
+      <h2 class="user-name">{{ cliente()?.nome || 'Cliente' }}</h2>
+      <p class="member-since">Cliente cadastrado no sistema</p>
     </div>
 
     <!-- Secção: Informações Pessoais -->
@@ -22,7 +22,18 @@
           <ion-icon name="mail-outline" class="row-icon"></ion-icon>
           <div class="row-content">
             <span class="field-label">E-mail</span>
-            <span class="field-value">ana.costa@email.com</span>
+            <span class="field-value">{{ cliente()?.email || 'Não informado' }}</span>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- CPF -->
+        <div class="info-row">
+          <ion-icon name="card-outline" class="row-icon"></ion-icon>
+          <div class="row-content">
+            <span class="field-label">CPF</span>
+            <span class="field-value">{{ cliente()?.cpfFormatado || cliente()?.cpf || 'Não informado' }}</span>
           </div>
         </div>
 
@@ -33,20 +44,21 @@
           <ion-icon name="call-outline" class="row-icon"></ion-icon>
           <div class="row-content">
             <span class="field-label">Telefone</span>
-            <span class="field-value">(11) 91234-5678</span>
+            <span class="field-value">{{ cliente()?.telefone || 'Não informado' }}</span>
           </div>
         </div>
 
-        <div class="divider"></div>
-
-        <!-- Endereço -->
-        <div class="info-row">
-          <ion-icon name="location-outline" class="row-icon"></ion-icon>
-          <div class="row-content">
-            <span class="field-label">Endereço</span>
-            <span class="field-value">Rua Augusta, 500 - São Paulo, SP</span>
+        <!-- Data de Nascimento -->
+        <ng-container *ngIf="cliente()?.dataNascimento">
+          <div class="divider"></div>
+          <div class="info-row">
+            <ion-icon name="calendar-clear-outline" class="row-icon"></ion-icon>
+            <div class="row-content">
+              <span class="field-label">Data de Nascimento</span>
+              <span class="field-value">{{ cliente()?.dataNascimento }}</span>
+            </div>
           </div>
-        </div>
+        </ng-container>
       </div>
     </div>
 
@@ -84,6 +96,13 @@
     </div>
 
   </div>
+
+  <ion-toast
+    [isOpen]="toastAberto"
+    [message]="mensagemToast"
+    [duration]="3000"
+    (didDismiss)="toastAberto = false">
+  </ion-toast>
 </ion-content>
 
 <!-- Navegação Inferior (Tab Bar) -->

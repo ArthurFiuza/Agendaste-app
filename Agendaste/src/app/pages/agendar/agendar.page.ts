@@ -29,9 +29,16 @@ import {
   TipoServico
 } from '../../services/agendamentos.service';
 
+import {
+  ProfissionaisService
+} from '../../services/profissionais.service';
+
 interface ClienteSelecao {
   id: number;
   nome: string;
+  email: string;
+  cpf: string;
+  telefone: string;
 }
 
 interface DiaAgenda {
@@ -103,7 +110,9 @@ export class AgendarPage {
   constructor(
     private router: Router,
     private clientesService: ClientesService,
-    private agendamentosService: AgendamentosService
+    private agendamentosService: AgendamentosService,
+    private profissionaisService: ProfissionaisService,
+    private cdr: ChangeDetectorRef
   ) {
     addIcons({
       arrowBackOutline,
@@ -119,7 +128,10 @@ export class AgendarPage {
       .listar()
       .map(cliente => ({
         id: cliente.id,
-        nome: cliente.nome
+        nome: cliente.nome,
+        email: cliente.email,
+        cpf: cliente.cpf,
+        telefone: cliente.telefone
       }));
 
     return [
@@ -287,13 +299,73 @@ export class AgendarPage {
       return;
     }
 
-    const criado = this.agendamentosService.criar({
-      clienteId: cliente.id,
-      clienteNome: cliente.nome,
-      tipoServico: this.tipoSelecionado,
-      data: this.dataSelecionada,
-      horario: this.horarioSelecionado
-    });
+    this.salvando = true;
+    this.cdr.markForCheck();
+
+    try {
+
+      let profissionalNome = 'Profissional';
+      let especialidade = 'Atendimento Geral';
+
+      try {
+        const perfil = await this.profissionaisService.obterPerfilAtual();
+        if (perfil.nome) profissionalNome = perfil.nome;
+        if (perfil.especialidade) especialidade = perfil.especialidade;
+        else if (perfil.profissao) especialidade = perfil.profissao;
+      } catch (e) {
+        console.warn('Não foi possível obter dados completos do perfil:', e);
+      }
+
+      const criado =
+        await this.agendamentosService.criar({
+          clienteId: cliente.id,
+          clienteNome: cliente.nome,
+          clienteEmail: cliente.email,
+          clienteCpf: cliente.cpf,
+          clienteTelefone: cliente.telefone,
+          profissionalNome,
+          especialidade,
+          local: 'Consultório Principal',
+          tipoServico: this.tipoSelecionado,
+          data: this.dataSelecionada,
+          horario: this.horarioSelecionado
+        });
+
+      if (!criado) {
+
+        this.exibirMensagem(
+          'Este horário já está reservado.'
+        );
+
+        // Recarregar os horários
+        await this.carregarAgendamentos();
+
+        return;
+      }
+
+      this.exibirMensagem(
+        'Agendamento salvo no Firebase! Status: Pendente.'
+      );
+
+      this.clienteSelecionado = null;
+      this.tipoSelecionado = 'Consulta';
+      this.horarioSelecionado = '';
+
+    } catch (erro) {
+
+      console.error(
+        'Erro ao criar agendamento:',
+        erro
+      );
+
+      this.exibirMensagem(
+        'Não foi possível salvar o agendamento.'
+      );
+
+    } finally {
+
+      this.salvando = false;
+      this.cdr.markForCheck();
 
     if (!criado) {
       this.exibirMensagem('Este horário já está reservado.');

@@ -1,5 +1,10 @@
 import { Routes } from '@angular/router';
 
+// AuthGuard do profissional
+import { authGuard } from './guards/auth.guard';
+// AuthGuard do cliente
+import { authClienteGuard } from './guards/auth-cliente.guard';
+
 export const routes: Routes = [
   {
     path: '',
@@ -81,6 +86,7 @@ export const routes: Routes = [
   // Área do Cliente
   {
     path: 'dashboard-cliente',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import('./pages/dashboard-cliente/dashboard-cliente.page').then(
         m => m.DashboardClientePage
@@ -88,6 +94,7 @@ export const routes: Routes = [
   },
   {
     path: 'agendamentos-cliente',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import('./pages/agendamentos-cliente/agendamentos-cliente.page').then(
         m => m.AgendamentosClientePage
@@ -95,6 +102,7 @@ export const routes: Routes = [
   },
   {
     path: 'detalhes-agendamento',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import('./pages/detalhes-agendamento/detalhes-agendamento.page').then(
         m => m.DetalhesAgendamentoPage
@@ -102,6 +110,7 @@ export const routes: Routes = [
   },
   {
     path: 'perfil-cliente',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import('./pages/perfil-cliente/perfil-cliente.page').then(
         m => m.PerfilClientePage

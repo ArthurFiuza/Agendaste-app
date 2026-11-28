@@ -34,8 +34,11 @@
           <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
           <ion-input 
             type="text" 
-            placeholder="Digite aqui o seu cpf"
+            inputmode="numeric"
+            maxlength="14"
+            placeholder="000.000.000-00"
             [(ngModel)]="cpf"
+            (ionInput)="formatarCpf($event)"
             name="cpf">
           </ion-input>
         </div>
@@ -43,8 +46,8 @@
 
       <!-- Botão Entrar -->
       <div class="action-container">
-        <ion-button expand="block" type="submit" class="btn-submit">
-          Entrar
+        <ion-button expand="block" type="submit" class="btn-submit" [disabled]="carregando">
+          {{ carregando ? 'Entrando...' : 'Entrar' }}
         </ion-button>
 
         <ion-button expand="block" fill="clear" class="btn-voltar" type="button" (click)="voltar()">
@@ -55,4 +58,12 @@
     </form>
 
   </div>
+
+  <!-- Alertas e Mensagens -->
+  <ion-toast
+    [isOpen]="toastAberto"
+    [message]="mensagem"
+    [duration]="3000"
+    (didDismiss)="toastAberto = false">
+  </ion-toast>
 </ion-content>

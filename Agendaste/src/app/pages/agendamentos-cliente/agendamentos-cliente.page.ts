@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -17,15 +17,14 @@ import {
   gitNetworkOutline,
   personOutline
 } from 'ionicons/icons';
-
-interface Agendamento {
-  profissional: string;
-  especialidade: string;
-  status: string;
-  statusClass: string;
-  servico: string;
-  dataHora: string;
-}
+import {
+  ClienteAuthService,
+  ClienteLogado
+} from '../../services/cliente-auth.service';
+import {
+  ClienteAgendamentosService,
+  AgendamentoCliente
+} from '../../services/cliente-agendamentos.service';
 
 @Component({
   selector: 'app-agendamentos-cliente',
@@ -47,36 +46,17 @@ export class AgendamentosClientePage implements OnInit {
 
   abaSelecionada: 'proximos' | 'historico' = 'proximos';
 
-  agendamentosProximos: Agendamento[] = [
-    {
-      profissional: 'Dr. Marcos Silva',
-      especialidade: 'Cardiologista',
-      status: 'Confirmado',
-      statusClass: 'status-confirmado',
-      servico: 'Consulta',
-      dataHora: '14 Março 2024 - 09:15'
-    },
-    {
-      profissional: 'Dra. Patricia Lima',
-      especialidade: 'Dermatologista',
-      status: 'Pendente',
-      statusClass: 'status-pendente',
-      servico: 'Exame',
-      dataHora: '18 Março 2024 - 14:00'
-    },
-    {
-      profissional: 'Dr. Marcos Silva',
-      especialidade: 'Cardiologista',
-      status: 'Pendente',
-      statusClass: 'status-pendente',
-      servico: 'Retorno',
-      dataHora: '05 Maio 2024 - 10:30'
-    }
-  ];
+  cliente: ClienteLogado | null = null;
+  agendamentosProximos: AgendamentoCliente[] = [];
+  agendamentosHistorico: AgendamentoCliente[] = [];
+  carregando: boolean = false;
 
-  agendamentosHistorico: Agendamento[] = [];
-
-  constructor(private router: Router) {
+  constructor(
+    private router: Router,
+    private clienteAuthService: ClienteAuthService,
+    private clienteAgendamentosService: ClienteAgendamentosService,
+    private cdr: ChangeDetectorRef
+  ) {
     addIcons({
       homeOutline,
       calendarNumberOutline,
@@ -87,11 +67,57 @@ export class AgendamentosClientePage implements OnInit {
 
   ngOnInit() {}
 
+  ionViewWillEnter(): void {
+    this.cliente = this.clienteAuthService.obterClienteAtual();
+
+    if (!this.cliente) {
+      this.router.navigate(['/login-cliente']);
+      return;
+    }
+
+    void this.carregarAgendamentos();
+  }
+
+  async carregarAgendamentos(): Promise<void> {
+    if (!this.cliente) return;
+
+    this.carregando = true;
+    this.cdr.markForCheck();
+
+    try {
+      const todos = await this.clienteAgendamentosService.carregarAgendamentos(
+        this.cliente.cpf,
+        this.cliente.email
+      );
+
+      const agora = new Date().getTime();
+
+      // Próximos: Ativos e data futura ou hoje
+      this.agendamentosProximos = todos.filter(item => {
+        const itemDataHora = new Date(`${item.data}T${item.horario}:00`).getTime();
+        return itemDataHora >= agora && item.status !== 'Cancelado';
+      });
+
+      // Histórico: Concluídos, Cancelados ou que já passaram
+      this.agendamentosHistorico = todos.filter(item => {
+        const itemDataHora = new Date(`${item.data}T${item.horario}:00`).getTime();
+        return itemDataHora < agora || item.status === 'Cancelado';
+      });
+
+    } catch (e) {
+      console.error('Erro ao buscar agendamentos do cliente:', e);
+    } finally {
+      this.carregando = false;
+      this.cdr.markForCheck();
+    }
+  }
+
   navegar(rota: string) {
     this.router.navigate([rota]);
   }
 
-  verDetalhes(item?: Agendamento) {
+  verDetalhes(item: AgendamentoCliente) {
+    this.clienteAgendamentosService.definirAgendamentoSelecionado(item);
     this.router.navigate(['/detalhes-agendamento']);
   }
 

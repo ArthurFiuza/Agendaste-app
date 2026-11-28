@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -9,7 +9,8 @@ import {
   IonTabButton,
   IonIcon,
   IonLabel,
-  IonButton
+  IonButton,
+  IonToast
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -22,8 +23,14 @@ import {
   homeOutline,
   calendarNumberOutline,
   gitNetworkOutline,
-  personOutline
+  personOutline,
+  cardOutline,
+  calendarClearOutline
 } from 'ionicons/icons';
+import {
+  ClienteAuthService,
+  ClienteLogado
+} from '../../services/cliente-auth.service';
 
 @Component({
   selector: 'app-perfil-cliente',
@@ -38,13 +45,22 @@ import {
     IonIcon,
     IonLabel,
     IonButton,
+    IonToast,
     CommonModule,
     FormsModule
   ]
 })
 export class PerfilClientePage implements OnInit {
 
-  constructor(private router: Router) {
+  cliente = signal<ClienteLogado | null>(null);
+  toastAberto: boolean = false;
+  mensagemToast: string = '';
+
+  constructor(
+    private router: Router,
+    private clienteAuthService: ClienteAuthService,
+    private cdr: ChangeDetectorRef
+  ) {
     addIcons({
       mailOutline,
       callOutline,
@@ -55,26 +71,46 @@ export class PerfilClientePage implements OnInit {
       homeOutline,
       calendarNumberOutline,
       gitNetworkOutline,
-      personOutline
+      personOutline,
+      cardOutline,
+      calendarClearOutline
     });
   }
 
   ngOnInit() {}
 
+  ionViewWillEnter(): void {
+    const atual = this.clienteAuthService.obterClienteAtual();
+
+    if (!atual) {
+      this.router.navigate(['/login-cliente']);
+      return;
+    }
+
+    this.cliente.set(atual);
+    this.cdr.markForCheck();
+  }
+
   editarInformacoes() {
-    console.log('Navegar para editar informações');
+    this.exibirToast('A edição do cadastro deve ser solicitada ao seu profissional.');
   }
 
   abrirNotificacoes() {
-    console.log('Navegar para notificações');
+    this.exibirToast('As notificações serão implementadas em breve.');
   }
 
   sair() {
-    this.router.navigate(['/login']);
+    this.clienteAuthService.sair();
   }
 
   navegar(rota: string) {
     this.router.navigate([rota]);
+  }
+
+  private exibirToast(texto: string): void {
+    this.mensagemToast = texto;
+    this.toastAberto = true;
+    this.cdr.markForCheck();
   }
 
 }

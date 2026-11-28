@@ -5,10 +5,8 @@ import { Router } from '@angular/router';
 import {
   IonHeader,
   IonToolbar,
-  IonButtons,
   IonButton,
   IonIcon,
-  IonTitle,
   IonContent,
   IonInput,
   IonInputPasswordToggle,
