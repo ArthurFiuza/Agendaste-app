@@ -1,5 +1,14 @@
-
 import { Injectable, signal } from '@angular/core';
+
+import {
+    collection,
+    doc,
+    getDocs,
+    runTransaction,
+    serverTimestamp
+} from 'firebase/firestore';
+
+import { auth, db } from '../firebase';
 
 export type StatusAgendamento =
     | 'Pendente'
@@ -13,8 +22,8 @@ export type TipoServico =
     | 'Exame';
 
 export interface Agendamento {
-    id: number;
-    clienteId: number;
+    id: string;
+    clienteId: string;
     clienteNome: string;
     clienteEmail?: string;
     clienteCpf?: string;
@@ -38,10 +47,41 @@ export class AgendamentosService {
 
     private agendamentos = signal<Agendamento[]>([]);
 
-    private proximoId = 1;
+    private usuarioAtual: string | null = null;
 
-    // Retornar agendamentos
+    // Identificar o profissional atual
+    private verificarUsuario(): string | null {
+
+        const uid = auth.currentUser?.uid ?? null;
+
+        if (this.usuarioAtual !== uid) {
+            this.usuarioAtual = uid;
+            this.agendamentos.set([]);
+        }
+
+        return uid;
+    }
+
+    private async obterUid(): Promise<string> {
+
+        await auth.authStateReady();
+
+        const uid = this.verificarUsuario();
+
+        if (!uid) {
+            throw new Error('Profissional não autenticado.');
+        }
+
+        return uid;
+    }
+
+    // Listar os agendamentos carregados
     listar(): Agendamento[] {
+
+        if (!this.verificarUsuario()) {
+            return [];
+        }
+
         return this.agendamentos();
     }
 
@@ -60,7 +100,7 @@ export class AgendamentosService {
         const resultado = await getDocs(referencia);
 
         const agendamentos: Agendamento[] =
-            resultado.docs.map((documento: any) => {
+            resultado.docs.map(documento => {
 
                 const dados = documento.data();
 
@@ -68,6 +108,13 @@ export class AgendamentosService {
                     id: documento.id,
                     clienteId: dados['clienteId'] ?? '',
                     clienteNome: dados['clienteNome'] ?? '',
+                    clienteEmail: dados['clienteEmail'] ?? '',
+                    clienteCpf: dados['clienteCpf'] ?? '',
+                    clienteTelefone: dados['clienteTelefone'] ?? '',
+                    profissionalId: dados['profissionalId'] ?? uid,
+                    profissionalNome: dados['profissionalNome'] ?? '',
+                    especialidade: dados['especialidade'] ?? '',
+                    local: dados['local'] ?? '',
                     tipoServico: dados['tipoServico'] as TipoServico,
                     data: dados['data'] ?? '',
                     horario: dados['horario'] ?? '',
@@ -95,32 +142,22 @@ export class AgendamentosService {
         horario: string
     ): boolean {
 
-        return this.agendamentos().some(agendamento =>
-            agendamento.data === data &&
-            agendamento.horario === horario &&
-            agendamento.status !== 'Cancelado'
-        );
-    }
-
-    // Criar agendamento
-    criar(
-        dados: Omit<Agendamento, 'id' | 'status'>
-    ): boolean {
-
-        if (this.horarioOcupado(dados.data, dados.horario)) {
+        if (!this.verificarUsuario()) {
             return false;
         }
 
-        const novoAgendamento: Agendamento = {
-            ...dados,
-            id: this.proximoId++,
-            status: 'Pendente'
-        };
+        return this.agendamentos().some(
+            agendamento =>
+                agendamento.data === data &&
+                agendamento.horario === horario &&
+                agendamento.status !== 'Cancelado'
+        );
+    }
 
-        this.agendamentos.update(agendamentos => [
-            ...agendamentos,
-            novoAgendamento
-        ]);
+    // Criar agendamento no Firestore
+    async criar(
+        dados: NovoAgendamento
+    ): Promise<boolean> {
 
         const uid = await this.obterUid();
 
@@ -162,7 +199,7 @@ export class AgendamentosService {
         // Verificar e reservar de forma transacional
         const criado = await runTransaction(
             db,
-            async (transacao: any) => {
+            async transacao => {
 
                 const existente =
                     await transacao.get(referencia);
@@ -193,6 +230,7 @@ export class AgendamentosService {
                 {
                     id: idAgendamento,
                     ...dados,
+                    profissionalId: uid,
                     status: 'Pendente'
                 }
             ]);

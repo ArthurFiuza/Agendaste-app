@@ -6,43 +6,68 @@ import { authGuard } from './guards/auth.guard';
 import { authClienteGuard } from './guards/auth-cliente.guard';
 
 export const routes: Routes = [
+
+  // ==========================================
+  // ROTA INICIAL
+  // ==========================================
+
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
   },
 
-  // Auth / Início
+  // ==========================================
+  // AUTENTICAÇÃO E CADASTRO
+  // ==========================================
+
+  // Login Profissional
   {
     path: 'login',
     loadComponent: () =>
-      import('./pages/login/login.page').then(m => m.LoginPage)
+      import('./pages/login/login.page')
+        .then(m => m.LoginPage)
   },
+
+  // Login / Acesso do Cliente
   {
     path: 'login-cliente',
     loadComponent: () =>
-      import('./pages/login-cliente/login-cliente.page').then(m => m.LoginClientePage)
+      import('./pages/login-cliente/login-cliente.page')
+        .then(m => m.LoginClientePage)
   },
+
+  // Cadastro de Novo Cliente
   {
     path: 'novo-cliente',
+    canActivate: [authGuard],
     loadComponent: () =>
-      import('./pages/novo-cliente/novo-cliente.page').then(m => m.NovoClientePage)
+      import('./pages/novo-cliente/novo-cliente.page')
+        .then(m => m.NovoClientePage)
   },
+
+  // Cadastro Profissional
   {
     path: 'cadastro-profissional',
     loadComponent: () =>
-      import('./pages/cadastro-profissional/cadastro-profissional.page').then(
-        m => m.CadastroProfissionalPage
-      )
+      import(
+        './pages/cadastro-profissional/cadastro-profissional.page'
+      ).then(m => m.CadastroProfissionalPage)
   },
 
-  // Área Profissional
+  // ==========================================
+  // ÁREA DO PROFISSIONAL
+  // ==========================================
+
   {
     path: 'profissional',
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     loadComponent: () =>
-      import('./pages/tabs-profissional/tabs-profissional.page').then(
-        m => m.TabsProfissionalPage
-      ),
+      import(
+        './pages/tabs-profissional/tabs-profissional.page'
+      ).then(m => m.TabsProfissionalPage),
+
     children: [
       {
         path: '',
@@ -52,68 +77,87 @@ export const routes: Routes = [
       {
         path: 'inicio',
         loadComponent: () =>
-          import('./pages/dashboard-profissional/dashboard-profissional.page').then(
-            m => m.DashboardProfissionalPage
-          )
+          import(
+            './pages/dashboard-profissional/dashboard-profissional.page'
+          ).then(m => m.DashboardProfissionalPage)
       },
       {
         path: 'clientes',
         loadComponent: () =>
-          import('./pages/clientes/clientes.page').then(m => m.ClientesPage)
+          import('./pages/clientes/clientes.page')
+            .then(m => m.ClientesPage)
       },
       {
         path: 'agendar',
         loadComponent: () =>
-          import('./pages/agendar/agendar.page').then(m => m.AgendarPage)
+          import('./pages/agendar/agendar.page')
+            .then(m => m.AgendarPage)
       },
       {
         path: 'perfil',
         loadComponent: () =>
-          import('./pages/perfil-profissional/perfil-profissional.page').then(
-            m => m.PerfilProfissionalPage
-          )
+          import(
+            './pages/perfil-profissional/perfil-profissional.page'
+          ).then(m => m.PerfilProfissionalPage)
       }
     ]
   },
+
+  // ==========================================
+  // EDITAR PERFIL PROFISSIONAL
+  // ==========================================
+
   {
     path: 'editar-perfil-profissional',
+    canActivate: [authGuard],
     loadComponent: () =>
       import(
         './pages/editar-perfil-profissional/editar-perfil-profissional.page'
       ).then(m => m.EditarPerfilProfissionalPage)
   },
 
-  // Área do Cliente
+  // ==========================================
+  // ÁREA DO CLIENTE
+  // ==========================================
+
   {
     path: 'dashboard-cliente',
     canActivate: [authClienteGuard],
     loadComponent: () =>
-      import('./pages/dashboard-cliente/dashboard-cliente.page').then(
-        m => m.DashboardClientePage
-      )
+      import(
+        './pages/dashboard-cliente/dashboard-cliente.page'
+      ).then(m => m.DashboardClientePage)
   },
   {
     path: 'agendamentos-cliente',
     canActivate: [authClienteGuard],
     loadComponent: () =>
-      import('./pages/agendamentos-cliente/agendamentos-cliente.page').then(
-        m => m.AgendamentosClientePage
-      )
+      import(
+        './pages/agendamentos-cliente/agendamentos-cliente.page'
+      ).then(m => m.AgendamentosClientePage)
   },
   {
     path: 'detalhes-agendamento',
     canActivate: [authClienteGuard],
     loadComponent: () =>
-      import('./pages/detalhes-agendamento/detalhes-agendamento.page').then(
-        m => m.DetalhesAgendamentoPage
-      )
+      import(
+        './pages/detalhes-agendamento/detalhes-agendamento.page'
+      ).then(m => m.DetalhesAgendamentoPage)
   },
   {
     path: 'perfil-cliente',
     canActivate: [authClienteGuard],
     loadComponent: () =>
-      import('./pages/perfil-cliente/perfil-cliente.page').then(
-        m => m.PerfilClientePage
-      )
+      import(
+        './pages/perfil-cliente/perfil-cliente.page'
+      ).then(m => m.PerfilClientePage)
+  },
+  {
+    path: 'profissionais',
+    canActivate: [authClienteGuard],
+    loadComponent: () =>
+      import('./profissionais/profissionais.page')
+        .then(m => m.ProfissionaisPage)
   }
+
 ];

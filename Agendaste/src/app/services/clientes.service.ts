@@ -1,4 +1,3 @@
-
 import { Injectable, signal } from '@angular/core';
 
 import {
@@ -17,7 +16,7 @@ import { auth, db } from '../firebase';
 
 // Estrutura de um cliente cadastrado
 export interface ClienteCadastrado {
-    id: number;
+    id: string;
     nome: string;
     email: string;
     cpf: string;
@@ -26,28 +25,70 @@ export interface ClienteCadastrado {
     observacoes: string;
 }
 
+// Dados recebidos do formulário
+export type NovoCliente = Omit<ClienteCadastrado, 'id'>;
+
 @Injectable({
     providedIn: 'root'
 })
 export class ClientesService {
 
+    // Clientes carregados do Firestore
     private clientes = signal<ClienteCadastrado[]>([]);
-    private proximoId = 1000;
 
-    constructor() { }
+    // Identifica a conta à qual os dados pertencem
+    private usuarioDoCache: string | null = null;
 
-    // Listar clientes cadastrados
+    // =====================================
+    // VERIFICAR PROFISSIONAL AUTENTICADO
+    // =====================================
+
+    private async obterUid(): Promise<string> {
+
+        await auth.authStateReady();
+
+        const uid = auth.currentUser?.uid;
+
+        if (!uid) {
+            this.usuarioDoCache = null;
+            this.clientes.set([]);
+
+            throw new Error(
+                'Profissional não autenticado.'
+            );
+        }
+
+        // Evitar misturar clientes de contas diferentes
+        if (this.usuarioDoCache !== uid) {
+            this.usuarioDoCache = uid;
+            this.clientes.set([]);
+        }
+
+        return uid;
+    }
+
+    // =====================================
+    // LISTAR CLIENTES EM MEMÓRIA
+    // =====================================
+
     listar(): ClienteCadastrado[] {
+
+        // Não apresentar dados de outra sessão
+        if (
+            !auth.currentUser ||
+            auth.currentUser.uid !== this.usuarioDoCache
+        ) {
+            return [];
+        }
+
         return this.clientes();
     }
 
-    // Adicionar novo cliente
-    adicionar(cliente: Omit<ClienteCadastrado, 'id'>): void {
+    // =====================================
+    // CARREGAR CLIENTES DO FIRESTORE
+    // =====================================
 
-        const novoCliente: ClienteCadastrado = {
-            id: this.proximoId++,
-            ...cliente
-        };
+    async carregar(): Promise<void> {
 
         const uid = await this.obterUid();
 
@@ -66,7 +107,7 @@ export class ClientesService {
         const resultado = await getDocs(consulta);
 
         const clientesCarregados: ClienteCadastrado[] =
-            resultado.docs.map((documento: any) => {
+            resultado.docs.map(documento => {
 
                 const dados = documento.data();
 
@@ -111,10 +152,7 @@ export class ClientesService {
         const emailLimpo = cliente.email.trim().toLowerCase();
         const cpfFormatado = cliente.cpf.trim();
 
-        // ==========================================
         // 1. Salvar na subcoleção do profissional
-        //    profissionais/{uid}/clientes/{docId}
-        // ==========================================
         const documento = await addDoc(referencia, {
             nome: cliente.nome.trim(),
             email: emailLimpo,
@@ -127,13 +165,8 @@ export class ClientesService {
             criadoEm: serverTimestamp()
         });
 
-        // ==========================================
-        // 2. Salvar/atualizar na coleção RAIZ 'clientes/{cpf}'
-        //    Este é o documento que permite o LOGIN do cliente.
-        //    Usa merge:true para não sobrescrever clientes já
-        //    cadastrados por outro profissional — apenas
-        //    acumula o ID do novo profissional no array.
-        // ==========================================
+        // 2. Salvar/atualizar na coleção raiz 'clientes/{cpf}'
+        //    Permite login do cliente via email + CPF e suporta múltiplos profissionais
         if (cpfLimpo) {
             await setDoc(
                 doc(db, 'clientes', cpfLimpo),
@@ -146,8 +179,6 @@ export class ClientesService {
                     telefone: cliente.telefone.trim(),
                     dataNascimento: cliente.dataNascimento,
                     observacoes: cliente.observacoes.trim(),
-                    // Array de IDs de profissionais que cadastraram este cliente
-                    // arrayUnion garante que não haverá duplicatas
                     profissionaisIds: arrayUnion(uid),
                     atualizadoEm: serverTimestamp()
                 },
