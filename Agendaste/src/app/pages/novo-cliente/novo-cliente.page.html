@@ -37,6 +37,16 @@
         </ion-input>
       </div>
 
+      <!-- CPF -->
+      <div class="campo-formulario">
+        <label for="cpf">CPF</label>
+
+        <ion-input id="cpf" aria-label="CPF" fill="outline" type="text" inputmode="numeric"
+          maxlength="14" placeholder="000.000.000-00" name="cpf" [(ngModel)]="cpf"
+          (ionInput)="formatarCpf($event)">
+        </ion-input>
+      </div>
+
       <!-- Telefone -->
       <div class="campo-formulario">
         <label for="telefone">Telefone</label>

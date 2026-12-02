@@ -44,6 +44,7 @@ export class NovoClientePage {
 
   nome = '';
   email = '';
+  cpf = '';
   telefone = '';
   dataNascimento = '';
   observacoes = '';
@@ -63,6 +64,85 @@ export class NovoClientePage {
     addIcons({
       arrowBackOutline
     });
+  }
+
+  // =====================================
+  // FORMATAR CPF: 000.000.000-00
+  // =====================================
+
+  formatarCpf(evento: Event): void {
+    const eventoInput = evento as CustomEvent<{
+      value?: string | null;
+    }>;
+
+    const numeros = (
+      eventoInput.detail.value ?? ''
+    )
+      .replace(/\D/g, '')
+      .slice(0, 11);
+
+    let resultado = numeros;
+
+    if (numeros.length > 3) {
+      resultado = `${numeros.slice(0, 3)}.${numeros.slice(3)}`;
+    }
+
+    if (numeros.length > 6) {
+      resultado = `${resultado.slice(0, 7)}.${numeros.slice(6)}`;
+    }
+
+    if (numeros.length > 9) {
+      resultado = `${resultado.slice(0, 11)}-${numeros.slice(9, 11)}`;
+    }
+
+    this.cpf = resultado;
+  }
+
+  // =====================================
+  // VALIDAR CPF
+  // =====================================
+
+  private validarCpf(cpf: string): boolean {
+    const limpo = cpf.replace(/\D/g, '');
+
+    if (limpo.length !== 11) {
+      return false;
+    }
+
+    // Bloquear sequências repetidas
+    if (/^(\d)\1{10}$/.test(limpo)) {
+      return false;
+    }
+
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+      soma += parseInt(limpo.charAt(i), 10) * (10 - i);
+    }
+
+    let resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) {
+      resto = 0;
+    }
+
+    if (resto !== parseInt(limpo.charAt(9), 10)) {
+      return false;
+    }
+
+    soma = 0;
+    for (let i = 0; i < 10; i++) {
+      soma += parseInt(limpo.charAt(i), 10) * (11 - i);
+    }
+
+    resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) {
+      resto = 0;
+    }
+
+    if (resto !== parseInt(limpo.charAt(10), 10)) {
+      return false;
+    }
+
+    return true;
   }
 
   // =====================================
@@ -143,11 +223,12 @@ export class NovoClientePage {
     if (
       !this.nome.trim() ||
       !this.email.trim() ||
+      !this.cpf.trim() ||
       !this.telefone.trim()
     ) {
 
       this.exibirMensagem(
-        'Preencha nome, e-mail e telefone.'
+        'Preencha nome, e-mail, CPF e telefone.'
       );
 
       return;
@@ -171,6 +252,16 @@ export class NovoClientePage {
 
       this.exibirMensagem(
         'Digite um e-mail válido.'
+      );
+
+      return;
+    }
+
+    // Validar CPF
+    if (!this.validarCpf(this.cpf)) {
+
+      this.exibirMensagem(
+        'Informe um CPF válido.'
       );
 
       return;
@@ -219,6 +310,8 @@ export class NovoClientePage {
         email: this.email
           .trim()
           .toLowerCase(),
+
+        cpf: this.cpf.trim(),
 
         telefone: this.telefone.trim(),
 

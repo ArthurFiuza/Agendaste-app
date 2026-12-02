@@ -131,6 +131,11 @@ ion-content {
         background-color: $badge-yellow-bg;
         color: $badge-yellow-text;
       }
+
+      &.status-cancelado {
+        background-color: #fee2e2;
+        color: #ef4444;
+      }
     }
   }
 

@@ -14,8 +14,8 @@
 
     <!-- Card do Profissional -->
     <div class="doctor-card">
-      <div class="doctor-avatar">
-        <img src="assets/images/doctor-avatar.png" alt="Dr. Marcos Silva" />
+      <div class="doctor-avatar" style="display: flex; align-items: center; justify-content: center; background: #e0e7ff; color: #4338ca; font-size: 20px; font-weight: 700; border-radius: 50%;">
+        {{ iniciaisProfissional }}
       </div>
       <div class="doctor-info">
         <h3>{{ agendamento.profissional }}</h3>
@@ -62,10 +62,22 @@
         Remarcar
       </ion-button>
       
-      <ion-button expand="block" fill="outline" class="btn-danger" (click)="cancelarAgendamento()">
-        Cancelar Agendamento
+      <ion-button
+        expand="block"
+        fill="outline"
+        class="btn-danger"
+        [disabled]="agendamento.status === 'Cancelado' || cancelando"
+        (click)="cancelarAgendamento()">
+        {{ agendamento.status === 'Cancelado' ? 'Agendamento Cancelado' : (cancelando ? 'Cancelando...' : 'Cancelar Agendamento') }}
       </ion-button>
     </div>
 
   </div>
+
+  <ion-toast
+    [isOpen]="toastAberto"
+    [message]="mensagemToast"
+    [duration]="3000"
+    (didDismiss)="toastAberto = false">
+  </ion-toast>
 </ion-content>

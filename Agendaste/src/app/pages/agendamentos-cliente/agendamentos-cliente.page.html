@@ -24,6 +24,14 @@
 
     <!-- Lista de Agendamentos Próximos -->
     <div class="appointments-list" *ngIf="abaSelecionada === 'proximos'">
+      <div class="empty-state" *ngIf="agendamentosProximos.length === 0 && !carregando">
+        <p>Nenhum agendamento próximo encontrado.</p>
+      </div>
+
+      <div class="empty-state" *ngIf="carregando">
+        <p>Carregando agendamentos...</p>
+      </div>
+
       <div class="appointment-card" *ngFor="let item of agendamentosProximos" (click)="verDetalhes(item)" role="button" tabindex="0">
         
         <!-- Topo do Card: Profissional e Status -->

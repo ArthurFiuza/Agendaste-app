@@ -1,4 +1,3 @@
-
 import { Injectable, signal } from '@angular/core';
 
 import {
@@ -26,13 +25,20 @@ export interface Agendamento {
     id: string;
     clienteId: string;
     clienteNome: string;
+    clienteEmail?: string;
+    clienteCpf?: string;
+    clienteTelefone?: string;
+    profissionalId?: string;
+    profissionalNome?: string;
+    especialidade?: string;
+    local?: string;
     tipoServico: TipoServico;
     data: string;
     horario: string;
     status: StatusAgendamento;
 }
 
-type NovoAgendamento = Omit<Agendamento, 'id' | 'status'>;
+export type NovoAgendamento = Omit<Agendamento, 'id' | 'status'>;
 
 @Injectable({
     providedIn: 'root'
@@ -102,6 +108,13 @@ export class AgendamentosService {
                     id: documento.id,
                     clienteId: dados['clienteId'] ?? '',
                     clienteNome: dados['clienteNome'] ?? '',
+                    clienteEmail: dados['clienteEmail'] ?? '',
+                    clienteCpf: dados['clienteCpf'] ?? '',
+                    clienteTelefone: dados['clienteTelefone'] ?? '',
+                    profissionalId: dados['profissionalId'] ?? uid,
+                    profissionalNome: dados['profissionalNome'] ?? '',
+                    especialidade: dados['especialidade'] ?? '',
+                    local: dados['local'] ?? '',
                     tipoServico: dados['tipoServico'] as TipoServico,
                     data: dados['data'] ?? '',
                     horario: dados['horario'] ?? '',
@@ -160,6 +173,29 @@ export class AgendamentosService {
             idAgendamento
         );
 
+        const refGlobal = doc(
+            db,
+            'agendamentos',
+            `${uid}_${dados.data}_${dados.horario}`
+        );
+
+        const dadosAgendamento = {
+            clienteId: dados.clienteId,
+            clienteNome: dados.clienteNome,
+            clienteEmail: (dados.clienteEmail ?? '').trim().toLowerCase(),
+            clienteCpf: (dados.clienteCpf ?? '').replace(/\D/g, ''),
+            clienteTelefone: dados.clienteTelefone ?? '',
+            profissionalId: uid,
+            profissionalNome: dados.profissionalNome ?? '',
+            especialidade: dados.especialidade ?? '',
+            local: dados.local ?? 'Consultório Principal',
+            tipoServico: dados.tipoServico,
+            data: dados.data,
+            horario: dados.horario,
+            status: 'Pendente' as StatusAgendamento,
+            criadoEm: serverTimestamp()
+        };
+
         // Verificar e reservar de forma transacional
         const criado = await runTransaction(
             db,
@@ -173,14 +209,10 @@ export class AgendamentosService {
                     return false;
                 }
 
-                transacao.set(referencia, {
-                    clienteId: dados.clienteId,
-                    clienteNome: dados.clienteNome,
-                    tipoServico: dados.tipoServico,
-                    data: dados.data,
-                    horario: dados.horario,
-                    status: 'Pendente',
-                    criadoEm: serverTimestamp()
+                transacao.set(referencia, dadosAgendamento);
+                transacao.set(refGlobal, {
+                    id: `${uid}_${dados.data}_${dados.horario}`,
+                    ...dadosAgendamento
                 });
 
                 return true;
@@ -198,6 +230,7 @@ export class AgendamentosService {
                 {
                     id: idAgendamento,
                     ...dados,
+                    profissionalId: uid,
                     status: 'Pendente'
                 }
             ]);

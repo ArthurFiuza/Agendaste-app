@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function eProfissionalDono(uid) {
+      return estaAutenticado() && request.auth.uid == uid;
+    }
+
+    match /profissionais/{uid} {
+      allow read, write: if eProfissionalDono(uid);
+
+      match /clientes/{clienteId} {
+        allow read, write, delete: if eProfissionalDono(uid);
+      }
+
+      match /agendamentos/{agendamentoId} {
+        allow read, write, delete: if eProfissionalDono(uid);
+
+        allow update: if
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+          request.resource.data.status == 'Cancelado';
+      }
+    }
+
+    match /clientes/{cpf} {
+      allow write: if estaAutenticado();
+      allow read: if true;
+    }
+
+    match /agendamentos/{agendamentoId} {
+      allow write: if estaAutenticado();
+      allow read: if true;
+
+      allow update: if
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+        request.resource.data.status == 'Cancelado';
+    }
+  }
+}

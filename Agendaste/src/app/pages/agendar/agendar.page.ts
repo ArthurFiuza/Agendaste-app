@@ -32,9 +32,16 @@ import {
   TipoServico
 } from '../../services/agendamentos.service';
 
+import {
+  ProfissionaisService
+} from '../../services/profissionais.service';
+
 interface ClienteSelecao {
   id: string;
   nome: string;
+  email: string;
+  cpf: string;
+  telefone: string;
 }
 
 interface DiaAgenda {
@@ -60,11 +67,9 @@ interface DiaAgenda {
 })
 export class AgendarPage {
 
-
   carregandoAgendamentos = false;
   agendamentosCarregados = false;
   salvando = false;
-
 
   // =====================================
   // SELEÇÃO DO CLIENTE
@@ -123,6 +128,7 @@ export class AgendarPage {
     private router: Router,
     private clientesService: ClientesService,
     private agendamentosService: AgendamentosService,
+    private profissionaisService: ProfissionaisService,
     private cdr: ChangeDetectorRef
   ) {
 
@@ -221,7 +227,6 @@ export class AgendarPage {
     }
   }
 
-
   // =====================================
   // CLIENTES DISPONÍVEIS NO FIRESTORE
   // =====================================
@@ -237,7 +242,10 @@ export class AgendarPage {
       .listar()
       .map(cliente => ({
         id: cliente.id,
-        nome: cliente.nome
+        nome: cliente.nome,
+        email: cliente.email,
+        cpf: cliente.cpf,
+        telefone: cliente.telefone
       }));
   }
 
@@ -418,7 +426,6 @@ export class AgendarPage {
   // VERIFICAR HORÁRIOS INDISPONÍVEIS
   // =====================================
 
-
   horarioIndisponivel(
     horario: string
   ): boolean {
@@ -443,7 +450,6 @@ export class AgendarPage {
     );
   }
 
-
   // =====================================
   // SELECIONAR HORÁRIO
   // =====================================
@@ -463,7 +469,6 @@ export class AgendarPage {
   // =====================================
   // CONFIRMAR AGENDAMENTO
   // =====================================
-
 
   async confirmarAgendamento(): Promise<void> {
 
@@ -518,10 +523,28 @@ export class AgendarPage {
 
     try {
 
+      let profissionalNome = 'Profissional';
+      let especialidade = 'Atendimento Geral';
+
+      try {
+        const perfil = await this.profissionaisService.obterPerfilAtual();
+        if (perfil.nome) profissionalNome = perfil.nome;
+        if (perfil.especialidade) especialidade = perfil.especialidade;
+        else if (perfil.profissao) especialidade = perfil.profissao;
+      } catch (e) {
+        console.warn('Não foi possível obter dados completos do perfil:', e);
+      }
+
       const criado =
         await this.agendamentosService.criar({
           clienteId: cliente.id,
           clienteNome: cliente.nome,
+          clienteEmail: cliente.email,
+          clienteCpf: cliente.cpf,
+          clienteTelefone: cliente.telefone,
+          profissionalNome,
+          especialidade,
+          local: 'Consultório Principal',
           tipoServico: this.tipoSelecionado,
           data: this.dataSelecionada,
           horario: this.horarioSelecionado
@@ -565,7 +588,6 @@ export class AgendarPage {
 
     }
   }
-
 
   // =====================================
   // VOLTAR AO DASHBOARD

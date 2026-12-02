@@ -2,11 +2,14 @@ import { Injectable, signal } from '@angular/core';
 
 import {
     addDoc,
+    arrayUnion,
     collection,
+    doc,
     getDocs,
     orderBy,
     query,
-    serverTimestamp
+    serverTimestamp,
+    setDoc
 } from 'firebase/firestore';
 
 import { auth, db } from '../firebase';
@@ -16,6 +19,7 @@ export interface ClienteCadastrado {
     id: string;
     nome: string;
     email: string;
+    cpf: string;
     telefone: string;
     dataNascimento: string;
     observacoes: string;
@@ -111,6 +115,7 @@ export class ClientesService {
                     id: documento.id,
                     nome: dados['nome'] ?? '',
                     email: dados['email'] ?? '',
+                    cpf: dados['cpf'] ?? '',
                     telefone: dados['telefone'] ?? '',
                     dataNascimento: dados['dataNascimento'] ?? '',
                     observacoes: dados['observacoes'] ?? ''
@@ -143,22 +148,55 @@ export class ClientesService {
             'clientes'
         );
 
-        // Salvar no Firebase
+        const cpfLimpo = (cliente.cpf || '').replace(/\D/g, '');
+        const emailLimpo = cliente.email.trim().toLowerCase();
+        const cpfFormatado = cliente.cpf.trim();
+
+        // 1. Salvar na subcoleção do profissional
         const documento = await addDoc(referencia, {
-            nome: cliente.nome,
-            email: cliente.email,
-            telefone: cliente.telefone,
+            nome: cliente.nome.trim(),
+            email: emailLimpo,
+            cpf: cpfLimpo,
+            cpfFormatado,
+            telefone: cliente.telefone.trim(),
             dataNascimento: cliente.dataNascimento,
-            observacoes: cliente.observacoes,
+            observacoes: cliente.observacoes.trim(),
+            profissionalId: uid,
             criadoEm: serverTimestamp()
         });
+
+        // 2. Salvar/atualizar na coleção raiz 'clientes/{cpf}'
+        //    Permite login do cliente via email + CPF e suporta múltiplos profissionais
+        if (cpfLimpo) {
+            await setDoc(
+                doc(db, 'clientes', cpfLimpo),
+                {
+                    id: cpfLimpo,
+                    cpf: cpfLimpo,
+                    cpfFormatado,
+                    nome: cliente.nome.trim(),
+                    email: emailLimpo,
+                    telefone: cliente.telefone.trim(),
+                    dataNascimento: cliente.dataNascimento,
+                    observacoes: cliente.observacoes.trim(),
+                    profissionaisIds: arrayUnion(uid),
+                    atualizadoEm: serverTimestamp()
+                },
+                { merge: true }
+            );
+        }
 
         // Atualizar também a lista em memória
         if (auth.currentUser?.uid === uid) {
 
             const novoCliente: ClienteCadastrado = {
                 id: documento.id,
-                ...cliente
+                nome: cliente.nome.trim(),
+                email: emailLimpo,
+                cpf: cpfLimpo,
+                telefone: cliente.telefone.trim(),
+                dataNascimento: cliente.dataNascimento,
+                observacoes: cliente.observacoes.trim()
             };
 
             this.clientes.update(clientes =>

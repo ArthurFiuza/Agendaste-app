@@ -3,6 +3,8 @@ import { Routes } from '@angular/router';
 
 // AuthGuard do profissional
 import { authGuard } from './guards/auth.guard';
+// AuthGuard do cliente
+import { authClienteGuard } from './guards/auth-cliente.guard';
 
 export const routes: Routes = [
 
@@ -39,9 +41,7 @@ export const routes: Routes = [
   // Cadastro de Novo Cliente
   {
     path: 'novo-cliente',
-
     canActivate: [authGuard],
-
     loadComponent: () =>
       import('./pages/novo-cliente/novo-cliente.page')
         .then(m => m.NovoClientePage)
@@ -62,13 +62,8 @@ export const routes: Routes = [
 
   {
     path: 'profissional',
-
-    // Protege a entrada na área profissional
     canActivate: [authGuard],
-
-    // Verifica também a navegação entre as abas
     canActivateChild: [authGuard],
-
     loadComponent: () =>
       import(
         './pages/tabs-profissional/tabs-profissional.page'
@@ -126,9 +121,7 @@ export const routes: Routes = [
 
   {
     path: 'editar-perfil-profissional',
-
     canActivate: [authGuard],
-
     loadComponent: () =>
       import(
         './pages/editar-perfil-profissional/editar-perfil-profissional.page'
@@ -139,9 +132,9 @@ export const routes: Routes = [
   // ÁREA DO CLIENTE
   // ==========================================
 
-  // Dashboard Cliente
   {
     path: 'dashboard-cliente',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import(
         './pages/dashboard-cliente/dashboard-cliente.page'
@@ -151,6 +144,7 @@ export const routes: Routes = [
   // Agendamentos do Cliente
   {
     path: 'agendamentos-cliente',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import(
         './pages/agendamentos-cliente/agendamentos-cliente.page'
@@ -160,6 +154,7 @@ export const routes: Routes = [
   // Detalhes do Agendamento
   {
     path: 'detalhes-agendamento',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import(
         './pages/detalhes-agendamento/detalhes-agendamento.page'
@@ -169,10 +164,18 @@ export const routes: Routes = [
   // Perfil Cliente
   {
     path: 'perfil-cliente',
+    canActivate: [authClienteGuard],
     loadComponent: () =>
       import(
         './pages/perfil-cliente/perfil-cliente.page'
       ).then(m => m.PerfilClientePage)
+  },
+  {
+    path: 'profissionais',
+    canActivate: [authClienteGuard],
+    loadComponent: () =>
+      import('./profissionais/profissionais.page')
+        .then(m => m.ProfissionaisPage)
   }
 
 ];
