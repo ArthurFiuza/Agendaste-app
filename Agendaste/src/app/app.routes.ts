@@ -156,8 +156,8 @@ export const routes: Routes = [
     path: 'profissionais',
     canActivate: [authClienteGuard],
     loadComponent: () =>
-      import('./profissionais/profissionais.page')
-        .then(m => m.ProfissionaisPage)
-  }
+      import('./pages/profissionais/profissionais.page')
+        .then(m => m.ProfissionalPage)
+  },
 
 ];

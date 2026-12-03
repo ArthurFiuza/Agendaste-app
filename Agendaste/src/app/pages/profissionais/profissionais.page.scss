@@ -1,0 +1,191 @@
+$primary-purple: #d04bfa;
+$primary-purple-soft: #f3e8ff;
+$bg-main: #f8fafc;
+$text-dark: #0f172a;
+$text-muted: #64748b;
+$label-muted: #94a3b8;
+$card-bg: #ffffff;
+$border-color: #e2e8f0;
+
+ion-header,
+ion-content {
+  --background: #{$bg-main};
+  background-color: $bg-main;
+}
+
+.header-container,
+.profissionais-container,
+.footer-container {
+  max-width: 420px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+ion-toolbar {
+  --background: #{$bg-main};
+
+  ion-title {
+    color: $text-dark;
+    font-size: 20px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    padding-inline: 16px;
+  }
+}
+
+ion-searchbar {
+  --background: #{$card-bg};
+  --color: #{$text-dark};
+  --placeholder-color: #{$label-muted};
+  --icon-color: #{$label-muted};
+  --border-radius: 12px;
+  --box-shadow: none;
+  padding: 0 16px 8px 16px;
+
+  &::part(container) {
+    border: 1px solid $border-color;
+  }
+}
+
+.profissionais-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.profissional-card {
+  margin: 0;
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  box-shadow: none;
+
+  ion-card-content {
+    padding: 4px 16px;
+  }
+
+  .prof-header {
+    --background: transparent;
+    padding: 10px 0;
+
+    .initials-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: $primary-purple-soft;
+      border: 1px solid rgba($primary-purple, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      span {
+        color: $primary-purple;
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+    }
+
+    h2 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: $text-dark;
+      margin-bottom: 2px;
+    }
+
+    p {
+      color: $text-muted;
+      font-size: 13px;
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background-color: $border-color;
+    margin: 0;
+  }
+}
+
+.agendamentos-vertical {
+  display: flex;
+  flex-direction: column;
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+
+    .row-icon {
+      color: $label-muted;
+      font-size: 20px;
+      flex-shrink: 0;
+
+      &.destaque-icon {
+        color: $primary-purple;
+      }
+    }
+
+    .row-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+
+      .label {
+        font-size: 12px;
+        color: $label-muted;
+        font-weight: 400;
+      }
+
+      .valor {
+        font-size: 14px;
+        font-weight: 600;
+        color: $text-dark;
+
+        &.destaque {
+          color: $primary-purple;
+        }
+      }
+    }
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 40px 16px;
+  color: $text-muted;
+  font-size: 14px;
+}
+
+// Tab Bar Inferior
+ion-footer {
+  background-color: $bg-main;
+
+  .custom-tab-bar {
+    --background: #{$bg-main};
+    border-top: 1px solid $border-color;
+
+    ion-tab-button {
+      --color: #{$text-muted};
+      --color-selected: #{$primary-purple};
+
+      ion-icon {
+        font-size: 22px;
+      }
+
+      ion-label {
+        font-size: 11px;
+        font-weight: 500;
+      }
+    }
+  }
+}

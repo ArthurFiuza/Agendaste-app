@@ -1,0 +1,108 @@
+<ion-header class="ion-no-border">
+  <div class="header-container">
+    <ion-toolbar>
+      <ion-title>Meus Profissionais</ion-title>
+    </ion-toolbar>
+    
+    <ion-toolbar>
+      <ion-searchbar 
+        placeholder="Buscar por nome, telefone ou especialidade..." 
+        [(ngModel)]="termoBusca"
+        (ionInput)="filtrarProfissionais()"
+        animated="true">
+      </ion-searchbar>
+    </ion-toolbar>
+  </div>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="profissionais-container">
+    
+    @if (carregando) {
+      <div class="empty-state">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+        <p>Carregando seus profissionais...</p>
+      </div>
+    } @else {
+      @for (prof of profissionaisFiltrados; track prof.uid) {
+        <ion-card class="profissional-card">
+          <ion-card-content>
+            <ion-item lines="none" class="ion-no-padding prof-header">
+              <ion-avatar slot="start" class="initials-avatar">
+                <span>{{ prof.iniciais }}</span>
+              </ion-avatar>
+              <ion-label>
+                <h2>{{ prof.nome }}</h2>
+                <p>
+                  @if (prof.especialidade) {
+                    <span>{{ prof.especialidade }}</span>
+                    @if (prof.telefone) { <span> • </span> }
+                  }
+                  <span>{{ prof.telefone }}</span>
+                </p>
+              </ion-label>
+            </ion-item>
+
+            <div class="divider"></div>
+
+            <div class="agendamentos-vertical">
+              <div class="info-row">
+                <ion-icon name="time-outline" class="row-icon"></ion-icon>
+                <div class="row-content">
+                  <span class="label">Último agendamento</span>
+                  <span class="valor">{{ prof.ultimoAgendamento || 'Nenhum registro anterior' }}</span>
+                </div>
+              </div>
+
+              @if (prof.proximoAgendamento) {
+                <div class="divider"></div>
+                <div class="info-row">
+                  <ion-icon name="calendar-outline" class="row-icon destaque-icon"></ion-icon>
+                  <div class="row-content">
+                    <span class="label">Próximo agendamento</span>
+                    <span class="valor destaque">{{ prof.proximoAgendamento }}</span>
+                  </div>
+                </div>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+      } @empty {
+        <div class="empty-state">
+          @if (termoBusca) {
+            <p>Nenhum profissional encontrado para "{{ termoBusca }}".</p>
+          } @else {
+            <p>Você ainda não possui profissionais vinculados ao seu cadastro.</p>
+          }
+        </div>
+      }
+    }
+
+  </div>
+</ion-content>
+
+<ion-footer class="ion-no-border">
+  <div class="footer-container">
+    <ion-tab-bar slot="bottom" class="custom-tab-bar">
+      <ion-tab-button tab="inicio" (click)="navegar('/dashboard-cliente')">
+        <ion-icon name="home-outline"></ion-icon>
+        <ion-label>Início</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="agendamentos" (click)="navegar('/agendamentos-cliente')">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <ion-label>Agendamentos</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="profissionais" class="tab-selected">
+        <ion-icon name="git-network-outline"></ion-icon>
+        <ion-label>Profissionais</ion-label>
+      </ion-tab-button>
+
+      <ion-tab-button tab="perfil" (click)="navegar('/perfil-cliente')">
+        <ion-icon name="person-outline"></ion-icon>
+        <ion-label>Perfil</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
+  </div>
+</ion-footer>
