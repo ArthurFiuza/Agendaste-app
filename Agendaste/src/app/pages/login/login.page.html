@@ -37,21 +37,20 @@
         </ion-input>
       </div>
 
+      <!-- Recuperação de senha do profissional -->
       <!-- Recuperação de senha -->
       <div class="esqueci-senha">
         <ion-button type="button" fill="clear" (click)="recuperarSenha()">
-          Esqueci minha senha
+          Esqueci minha senha?
         </ion-button>
       </div>
 
       <!-- Botão de login -->
-
       <ion-button class="botao-entrar" expand="block" type="submit" [disabled]="carregando">
 
         {{ carregando ? 'Entrando...' : 'Entrar' }}
 
       </ion-button>
-
 
     </form>
 
@@ -62,12 +61,16 @@
 
     <!-- Acesso do cliente -->
     <ion-button class="botao-secundario" expand="block" fill="outline" (click)="consultarAgendamentos()">
+
       Consultar meus agendamentos
+
     </ion-button>
 
     <!-- Cadastro profissional -->
     <ion-button class="botao-cadastro" expand="block" fill="outline" (click)="cadastrarProfissional()">
+
       Criar conta profissional
+
     </ion-button>
 
   </div>

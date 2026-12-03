@@ -1,0 +1,116 @@
+<ion-content [fullscreen]="true" class="pagina-alterar-senha">
+
+  <div class="container">
+
+    <!-- Botão voltar -->
+    <ion-button class="botao-voltar-seta" fill="clear" type="button" aria-label="Voltar para o perfil"
+      (click)="voltar()">
+
+      <ion-icon slot="icon-only" name="arrow-back-outline">
+      </ion-icon>
+
+    </ion-button>
+
+    <div class="cartao">
+
+      <div class="cabecalho">
+        <h1>Alterar senha</h1>
+
+        <p>
+          Para sua segurança, informe sua senha
+          atual e escolha uma nova senha.
+        </p>
+      </div>
+
+      <form (ngSubmit)="alterarSenha()">
+
+        <!-- Senha atual -->
+        <div class="campo-formulario">
+
+          <label for="senhaAtual">
+            Senha atual
+          </label>
+
+          <ion-input id="senhaAtual" aria-label="Senha atual" fill="outline" type="password" name="senhaAtual"
+            autocomplete="current-password" placeholder="Digite sua senha atual" [(ngModel)]="senhaAtual"
+            [disabled]="salvando()">
+
+            <ion-input-password-toggle slot="end">
+            </ion-input-password-toggle>
+
+          </ion-input>
+        </div>
+
+        <!-- Nova senha -->
+        <div class="campo-formulario">
+
+          <label for="novaSenha">
+            Nova senha
+          </label>
+
+          <ion-input id="novaSenha" aria-label="Nova senha" fill="outline" type="password" name="novaSenha"
+            autocomplete="new-password" placeholder="Digite sua nova senha" [(ngModel)]="novaSenha"
+            [disabled]="salvando()">
+
+            <ion-input-password-toggle slot="end">
+            </ion-input-password-toggle>
+
+          </ion-input>
+
+          <p class="dica">
+            Utilize pelo menos 8 caracteres.
+          </p>
+        </div>
+
+        <!-- Confirmar senha -->
+        <div class="campo-formulario">
+
+          <label for="confirmarSenha">
+            Confirmar nova senha
+          </label>
+
+          <ion-input id="confirmarSenha" aria-label="Confirmar nova senha" fill="outline" type="password"
+            name="confirmarSenha" autocomplete="new-password" placeholder="Digite novamente a nova senha"
+            [(ngModel)]="confirmarSenha" [disabled]="salvando()">
+
+            <ion-input-password-toggle slot="end">
+            </ion-input-password-toggle>
+
+          </ion-input>
+        </div>
+
+        <!-- Mensagem de erro -->
+        @if (erro()) {
+        <div class="mensagem erro" role="alert">
+          {{ erro() }}
+        </div>
+        }
+
+        <!-- Mensagem de sucesso -->
+        @if (mensagem()) {
+        <div class="mensagem sucesso" role="status">
+          {{ mensagem() }}
+        </div>
+        }
+
+        <!-- Salvar -->
+        <ion-button class="botao-salvar" expand="block" type="submit" [disabled]="salvando()">
+
+          @if (salvando()) {
+          <ion-spinner name="crescent">
+          </ion-spinner>
+          }
+
+          {{ salvando() ? 'Alterando...' : 'Alterar senha' }}
+
+        </ion-button>
+
+
+
+      </form>
+
+    </div>
+
+  </div>
+
+</ion-content>

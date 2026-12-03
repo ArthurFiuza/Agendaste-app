@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 
 // AuthGuard do profissional
@@ -69,11 +70,15 @@ export const routes: Routes = [
       ).then(m => m.TabsProfissionalPage),
 
     children: [
+
+      // Rota inicial do profissional
       {
         path: '',
         redirectTo: 'inicio',
         pathMatch: 'full'
       },
+
+      // Dashboard Profissional
       {
         path: 'inicio',
         loadComponent: () =>
@@ -81,18 +86,24 @@ export const routes: Routes = [
             './pages/dashboard-profissional/dashboard-profissional.page'
           ).then(m => m.DashboardProfissionalPage)
       },
+
+      // Lista de Clientes
       {
         path: 'clientes',
         loadComponent: () =>
           import('./pages/clientes/clientes.page')
             .then(m => m.ClientesPage)
       },
+
+      // Novo Agendamento
       {
         path: 'agendar',
         loadComponent: () =>
           import('./pages/agendar/agendar.page')
             .then(m => m.AgendarPage)
       },
+
+      // Perfil Profissional
       {
         path: 'perfil',
         loadComponent: () =>
@@ -100,11 +111,12 @@ export const routes: Routes = [
             './pages/perfil-profissional/perfil-profissional.page'
           ).then(m => m.PerfilProfissionalPage)
       }
+
     ]
   },
 
   // ==========================================
-  // EDITAR PERFIL PROFISSIONAL
+  // EDITAR AREA PERFIL PROFISSIONAL
   // ==========================================
 
   {
@@ -115,6 +127,17 @@ export const routes: Routes = [
         './pages/editar-perfil-profissional/editar-perfil-profissional.page'
       ).then(m => m.EditarPerfilProfissionalPage)
   },
+
+
+  {
+    path: 'alterar-senha-profissional',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import(
+        './pages/alterar-senha-profissional/alterar-senha-profissional.page'
+      ).then(m => m.AlterarSenhaProfissionalPage)
+  },
+
 
   // ==========================================
   // ÁREA DO CLIENTE
@@ -128,6 +151,8 @@ export const routes: Routes = [
         './pages/dashboard-cliente/dashboard-cliente.page'
       ).then(m => m.DashboardClientePage)
   },
+
+  // Agendamentos do Cliente
   {
     path: 'agendamentos-cliente',
     canActivate: [authClienteGuard],
@@ -136,6 +161,8 @@ export const routes: Routes = [
         './pages/agendamentos-cliente/agendamentos-cliente.page'
       ).then(m => m.AgendamentosClientePage)
   },
+
+  // Detalhes do Agendamento
   {
     path: 'detalhes-agendamento',
     canActivate: [authClienteGuard],
@@ -144,6 +171,8 @@ export const routes: Routes = [
         './pages/detalhes-agendamento/detalhes-agendamento.page'
       ).then(m => m.DetalhesAgendamentoPage)
   },
+
+  // Perfil Cliente
   {
     path: 'perfil-cliente',
     canActivate: [authClienteGuard],

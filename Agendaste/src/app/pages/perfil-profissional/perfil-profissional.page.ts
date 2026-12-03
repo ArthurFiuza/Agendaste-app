@@ -32,6 +32,16 @@ import {
   ProfissionaisService
 } from '../../services/profissionais.service';
 
+import {
+  ClientesService
+} from '../../services/clientes.service';
+
+import {
+  AgendamentosService
+} from '../../services/agendamentos.service';
+
+
+
 interface Profissional {
   nome: string;
   especialidade: string;
@@ -40,8 +50,8 @@ interface Profissional {
   telefone: string;
   totalClientes: number;
   totalAgendamentos: number;
-  avaliacao: string;
 }
+
 
 @Component({
   selector: 'app-perfil-profissional',
@@ -70,16 +80,18 @@ export class PerfilProfissionalPage {
     profissao: '',
     email: '',
     telefone: '',
+    totalClientes: 0,
+    totalAgendamentos: 0
 
-    // Indicadores demonstrativos por enquanto
-    totalClientes: 124,
-    totalAgendamentos: 32,
-    avaliacao: '4.8'
+
   });
 
   // Estado do carregamento
   carregandoPerfil = signal(false);
   erroPerfil = signal('');
+
+  carregandoIndicadores = signal(false);
+  erroIndicadores = signal('');
 
   // Mensagens
   mensagem = signal('');
@@ -115,7 +127,9 @@ export class PerfilProfissionalPage {
   constructor(
     private router: Router,
     private authService: AuthService,
-    private profissionaisService: ProfissionaisService
+    private profissionaisService: ProfissionaisService,
+    private clientesService: ClientesService,
+    private agendamentosService: AgendamentosService
   ) {
 
     addIcons({
@@ -133,6 +147,7 @@ export class PerfilProfissionalPage {
   // Executado sempre que a página é aberta no Ionic
   ionViewWillEnter(): void {
     void this.carregarProfissional();
+    void this.carregarIndicadores();
   }
 
   // Buscar dados reais no Firebase
@@ -193,6 +208,61 @@ export class PerfilProfissionalPage {
     }
   }
 
+
+  async carregarIndicadores(): Promise<void> {
+
+    this.carregandoIndicadores.set(true);
+    this.erroIndicadores.set('');
+
+    // Limpar os números anteriores
+    this.profissional.update(atual => ({
+      ...atual,
+      totalClientes: 0,
+      totalAgendamentos: 0
+    }));
+
+    try {
+
+      // Carregar os dados reais do Firestore
+      await Promise.all([
+        this.clientesService.carregar(),
+        this.agendamentosService.carregar()
+      ]);
+
+      // Contar os clientes cadastrados
+      const totalClientes =
+        this.clientesService.listar().length;
+
+      // Contar todos os agendamentos registrados
+      const totalAgendamentos =
+        this.agendamentosService.listar().length;
+
+      // Atualizar os indicadores do perfil
+      this.profissional.update(atual => ({
+        ...atual,
+        totalClientes,
+        totalAgendamentos
+      }));
+
+    } catch (erro) {
+
+      console.error(
+        'Erro ao carregar indicadores do perfil:',
+        erro
+      );
+
+      this.erroIndicadores.set(
+        'Não foi possível carregar os indicadores.'
+      );
+
+    } finally {
+
+      this.carregandoIndicadores.set(false);
+
+    }
+  }
+
+
   // Editar informações do profissional
   editarPerfil(): void {
     this.router.navigate([
@@ -209,9 +279,7 @@ export class PerfilProfissionalPage {
 
   // Alterar senha
   alterarSenha(): void {
-    this.exibirMensagem(
-      'A alteração de senha será implementada depois.'
-    );
+    this.router.navigateByUrl('/alterar-senha-profissional');
   }
 
   // Encerrar sessão no Firebase

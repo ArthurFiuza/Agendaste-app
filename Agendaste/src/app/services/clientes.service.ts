@@ -7,6 +7,7 @@ import {
     doc,
     getDocs,
     orderBy,
+    getDoc,
     query,
     serverTimestamp,
     setDoc
@@ -209,4 +210,53 @@ export class ClientesService {
             );
         }
     }
+
+
+    // =====================================
+    // BUSCAR CLIENTE PELO ID
+    // =====================================
+
+    async obterPorId(
+        clienteId: string
+    ): Promise<ClienteCadastrado | null> {
+
+        if (!clienteId) {
+            return null;
+        }
+
+        const uid = await this.obterUid();
+
+        const referencia = doc(
+            db,
+            'profissionais',
+            uid,
+            'clientes',
+            clienteId
+        );
+
+        const documento = await getDoc(referencia);
+
+        // Garantir que a sessão continua sendo
+        // a do profissional que fez a consulta
+        if (auth.currentUser?.uid !== uid) {
+            throw new Error('Sessão alterada.');
+        }
+
+        if (!documento.exists()) {
+            return null;
+        }
+
+        const dados = documento.data();
+
+        return {
+            id: documento.id,
+            nome: dados['nome'] ?? '',
+            email: dados['email'] ?? '',
+            cpf: dados['cpf'] ?? '',
+            telefone: dados['telefone'] ?? '',
+            dataNascimento: dados['dataNascimento'] ?? '',
+            observacoes: dados['observacoes'] ?? ''
+        };
+    }
+
 }
