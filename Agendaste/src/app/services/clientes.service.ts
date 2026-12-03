@@ -10,7 +10,8 @@ import {
     getDoc,
     query,
     serverTimestamp,
-    setDoc
+    setDoc,
+    updateDoc
 } from 'firebase/firestore';
 
 import { auth, db } from '../firebase';
@@ -257,6 +258,75 @@ export class ClientesService {
             dataNascimento: dados['dataNascimento'] ?? '',
             observacoes: dados['observacoes'] ?? ''
         };
+    }
+
+    // =====================================
+    // ATUALIZAR CLIENTE NO FIRESTORE
+    // =====================================
+
+    async atualizar(
+        clienteId: string,
+        dados: Omit<ClienteCadastrado, 'id' | 'cpf'>
+    ): Promise<void> {
+
+        const uid = await this.obterUid();
+
+        const documentoAtual = await this.obterPorId(clienteId);
+
+        if (!documentoAtual) {
+            throw new Error('Cliente não encontrado.');
+        }
+
+        const dadosAtualizados = {
+            nome: dados.nome.trim(),
+            email: dados.email.trim().toLowerCase(),
+            telefone: dados.telefone.trim(),
+            dataNascimento: dados.dataNascimento,
+            observacoes: dados.observacoes.trim()
+        };
+
+        const referenciaSubcolecao = doc(
+            db,
+            'profissionais',
+            uid,
+            'clientes',
+            clienteId
+        );
+
+        await updateDoc(referenciaSubcolecao, dadosAtualizados);
+
+        if (documentoAtual.cpf) {
+            await setDoc(
+                doc(db, 'clientes', documentoAtual.cpf),
+                {
+                    ...dadosAtualizados,
+                    cpf: documentoAtual.cpf,
+                    cpfFormatado: documentoAtual.cpf,
+                    atualizadoEm: serverTimestamp()
+                },
+                { merge: true }
+            );
+        }
+
+        if (auth.currentUser?.uid === uid) {
+            const clienteAtualizado: ClienteCadastrado = {
+                id: clienteId,
+                cpf: documentoAtual.cpf,
+                ...dadosAtualizados
+            };
+
+            this.clientes.update(clientes =>
+                clientes
+                    .map(cliente =>
+                        cliente.id === clienteId
+                            ? clienteAtualizado
+                            : cliente
+                    )
+                    .sort((a, b) =>
+                        a.nome.localeCompare(b.nome, 'pt-BR')
+                    )
+            );
+        }
     }
 
 }

@@ -18,8 +18,7 @@ import {
   calendarNumberOutline,
   timeOutline,
   gitNetworkOutline,
-  personOutline,
-  closeCircleOutline
+  personOutline
 } from 'ionicons/icons';
 import {
   ClienteAuthService,
@@ -69,8 +68,7 @@ export class DashboardClientePage implements OnInit {
       calendarNumberOutline,
       timeOutline,
       gitNetworkOutline,
-      personOutline,
-      closeCircleOutline
+      personOutline
     });
   }
 
@@ -137,10 +135,6 @@ export class DashboardClientePage implements OnInit {
     } catch {
       return dataIso;
     }
-  }
-
-  selecionarEspecialidade(nome: string) {
-    console.log('Especialidade selecionada:', nome);
   }
 
   navegar(rota: string) {

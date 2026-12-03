@@ -101,6 +101,97 @@
 
     </section>
 
+    <!-- Editar cliente -->
+    @if (!editando()) {
+    <ion-button
+      class="botao-editar"
+      expand="block"
+      (click)="abrirEdicao()">
+
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Editar dados do cliente
+
+    </ion-button>
+    } @else {
+    <section class="cartao-detalhes formulario-edicao">
+
+      <h3>Editar dados do cliente</h3>
+
+      <form (ngSubmit)="salvarEdicao()">
+
+        <div class="campo-formulario">
+          <ion-label>Nome completo</ion-label>
+          <ion-input
+            type="text"
+            name="nome"
+            [(ngModel)]="formulario.nome"
+            placeholder="Nome completo">
+          </ion-input>
+        </div>
+
+        <div class="campo-formulario">
+          <ion-label>E-mail</ion-label>
+          <ion-input
+            type="email"
+            name="email"
+            [(ngModel)]="formulario.email"
+            placeholder="email@exemplo.com">
+          </ion-input>
+        </div>
+
+        <div class="campo-formulario">
+          <ion-label>Telefone</ion-label>
+          <ion-input
+            type="tel"
+            name="telefone"
+            [(ngModel)]="formulario.telefone"
+            placeholder="(00) 00000-0000">
+          </ion-input>
+        </div>
+
+        <div class="campo-formulario">
+          <ion-label>Data de nascimento</ion-label>
+          <ion-input
+            type="date"
+            name="dataNascimento"
+            [(ngModel)]="formulario.dataNascimento">
+          </ion-input>
+        </div>
+
+        <div class="campo-formulario">
+          <ion-label>Observações</ion-label>
+          <ion-textarea
+            name="observacoes"
+            [(ngModel)]="formulario.observacoes"
+            rows="4"
+            placeholder="Observações sobre o cliente"
+            autoGrow="true">
+          </ion-textarea>
+        </div>
+
+        <div class="botoes-edicao">
+          <ion-button
+            type="button"
+            fill="outline"
+            expand="block"
+            [disabled]="salvando()"
+            (click)="cancelarEdicao()">
+            Cancelar
+          </ion-button>
+
+          <ion-button
+            type="submit"
+            expand="block"
+            [disabled]="salvando()">
+            {{ salvando() ? 'Salvando...' : 'Salvar alterações' }}
+          </ion-button>
+        </div>
+
+      </form>
+
+    </section>
+    }
+
     } @else {
 
     <div class="estado-pagina">
@@ -112,3 +203,10 @@
   </div>
 
 </ion-content>
+
+<ion-toast
+  [isOpen]="toastAberto()"
+  [message]="mensagemToast()"
+  [duration]="2500"
+  (didDismiss)="toastAberto.set(false)">
+</ion-toast>

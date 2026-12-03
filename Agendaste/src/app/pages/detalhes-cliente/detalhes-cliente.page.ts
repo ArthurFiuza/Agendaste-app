@@ -4,6 +4,7 @@ import {
   computed,
   signal
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 import {
   ActivatedRoute,
@@ -14,16 +15,21 @@ import {
   IonContent,
   IonButton,
   IonIcon,
-  IonSpinner
+  IonSpinner,
+  IonLabel,
+  IonInput,
+  IonTextarea,
+  IonToast
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
-import { arrowBackOutline } from 'ionicons/icons';
+import { arrowBackOutline, createOutline } from 'ionicons/icons';
 
 import {
   ClientesService,
   ClienteCadastrado
 } from '../../services/clientes.service';
+import { FirebaseError } from 'firebase/app';
 
 @Component({
   selector: 'app-detalhes-cliente',
@@ -31,10 +37,15 @@ import {
   styleUrls: ['./detalhes-cliente.page.scss'],
   standalone: true,
   imports: [
+    FormsModule,
     IonContent,
     IonButton,
     IonIcon,
-    IonSpinner
+    IonSpinner,
+    IonLabel,
+    IonInput,
+    IonTextarea,
+    IonToast
   ]
 })
 export class DetalhesClientePage {
@@ -43,6 +54,18 @@ export class DetalhesClientePage {
 
   carregando = signal(true);
   erro = signal('');
+  editando = signal(false);
+  salvando = signal(false);
+  mensagemToast = signal('');
+  toastAberto = signal(false);
+
+  formulario = {
+    nome: '',
+    email: '',
+    telefone: '',
+    dataNascimento: '',
+    observacoes: ''
+  };
 
   iniciais = computed(() => {
     const nome = this.cliente()?.nome?.trim() || '';
@@ -67,7 +90,7 @@ export class DetalhesClientePage {
     private route: ActivatedRoute,
     private clientesService: ClientesService
   ) {
-    addIcons({ arrowBackOutline });
+    addIcons({ arrowBackOutline, createOutline });
   }
 
   ionViewWillEnter(): void {
@@ -128,6 +151,95 @@ export class DetalhesClientePage {
       /^(\d{3})(\d{3})(\d{3})(\d{2})$/,
       '$1.$2.$3-$4'
     );
+  }
+
+  abrirEdicao(): void {
+    const dados = this.cliente();
+
+    if (!dados) {
+      return;
+    }
+
+    this.formulario = {
+      nome: dados.nome,
+      email: dados.email,
+      telefone: dados.telefone,
+      dataNascimento: dados.dataNascimento,
+      observacoes: dados.observacoes
+    };
+
+    this.editando.set(true);
+  }
+
+  cancelarEdicao(): void {
+    this.editando.set(false);
+  }
+
+  async salvarEdicao(): Promise<void> {
+    const dados = this.cliente();
+
+    if (!dados || this.salvando()) {
+      return;
+    }
+
+    const nome = this.formulario.nome.trim();
+    const email = this.formulario.email.trim();
+    const telefone = this.formulario.telefone.trim();
+
+    if (!nome) {
+      this.exibirMensagem('Informe o nome do cliente.');
+      return;
+    }
+
+    if (!email) {
+      this.exibirMensagem('Informe o e-mail do cliente.');
+      return;
+    }
+
+    if (telefone) {
+      const numerosTelefone = telefone.replace(/\D/g, '');
+      if (numerosTelefone.length !== 10 && numerosTelefone.length !== 11) {
+        this.exibirMensagem('Informe um telefone válido com DDD.');
+        return;
+      }
+    }
+
+    this.salvando.set(true);
+
+    try {
+      await this.clientesService.atualizar(dados.id, {
+        nome,
+        email,
+        telefone,
+        dataNascimento: this.formulario.dataNascimento,
+        observacoes: this.formulario.observacoes
+      });
+
+      this.cliente.set({
+        ...dados,
+        nome,
+        email: email.toLowerCase(),
+        telefone,
+        dataNascimento: this.formulario.dataNascimento,
+        observacoes: this.formulario.observacoes.trim()
+      });
+
+      this.editando.set(false);
+      this.exibirMensagem('Dados do cliente atualizados!');
+    } catch (erro) {
+      console.error('Erro ao atualizar cliente:', erro);
+      const mensagem = erro instanceof FirebaseError
+        ? `Não foi possível atualizar: ${erro.code}`
+        : 'Não foi possível atualizar os dados do cliente.';
+      this.exibirMensagem(mensagem);
+    } finally {
+      this.salvando.set(false);
+    }
+  }
+
+  private exibirMensagem(mensagem: string): void {
+    this.mensagemToast.set(mensagem);
+    this.toastAberto.set(true);
   }
 
   voltar(): void {

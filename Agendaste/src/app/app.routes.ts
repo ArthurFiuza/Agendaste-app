@@ -181,12 +181,29 @@ export const routes: Routes = [
         './pages/perfil-cliente/perfil-cliente.page'
       ).then(m => m.PerfilClientePage)
   },
+  
   {
     path: 'profissionais',
     canActivate: [authClienteGuard],
     loadComponent: () =>
       import('./pages/profissionais/profissionais.page')
         .then(m => m.ProfissionalPage)
+  },
+
+  {
+    path: 'esqueci-senha',
+    loadComponent: () =>
+      import('./pages/esqueci-senha/esqueci-senha.page')
+        .then(m => m.EsqueciSenhaPage)
+  },
+ 
+  {
+    path: 'detalhes-cliente/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import(
+        './pages/detalhes-cliente/detalhes-cliente.page'
+      ).then(m => m.DetalhesClientePage)
   },
 
 ];

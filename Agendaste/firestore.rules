@@ -138,7 +138,28 @@ service cloud.firestore {
           && request.resource.data.profissionalId == uid
           && request.resource.data.criadoEm == request.time;
 
-        allow update, delete: if false;
+        allow update: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'nome',
+            'email',
+            'telefone',
+            'dataNascimento',
+            'observacoes'
+          ])
+          && request.resource.data.nome is string
+          && request.resource.data.nome.size() >= 3
+          && request.resource.data.nome.size() <= 120
+          && request.resource.data.email is string
+          && request.resource.data.email.size() <= 254
+          && request.resource.data.telefone is string
+          && request.resource.data.telefone.size() <= 30
+          && request.resource.data.dataNascimento is string
+          && request.resource.data.dataNascimento.size() <= 10
+          && request.resource.data.observacoes is string
+          && request.resource.data.observacoes.size() <= 2000;
+
+        allow delete: if false;
       }
 
       // ======================================

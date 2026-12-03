@@ -127,40 +127,6 @@ ion-content {
   }
 }
 
-// Grelha de Especialidades Populares
-.specialties-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-
-  .specialty-card {
-    background-color: $card-bg;
-    border: 1px solid $border-color;
-    border-radius: 16px;
-    padding: 16px 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-
-    .icon-wrapper {
-      color: $primary-purple;
-      font-size: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    span {
-      color: $text-dark;
-      font-size: 13px;
-      font-weight: 600;
-      text-align: center;
-    }
-  }
-}
-
 // Tab Bar Inferior
 ion-footer {
   background-color: $bg-main;
