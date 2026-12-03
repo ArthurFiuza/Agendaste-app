@@ -41,55 +41,57 @@
 
     </section>
 
-    <!-- Indicadores -->
+
+
+    <!-- Indicadores reais -->
     <div class="indicadores-grid">
 
-      <!-- Clientes -->
+      <!-- Total de clientes -->
       <ion-card class="indicador-card">
-
         <ion-card-content>
 
           <strong>
-            {{ profissional().totalClientes }}
+            {{
+            carregandoIndicadores()
+            ? '...'
+            : erroIndicadores()
+            ? '—'
+            : profissional().totalClientes
+            }}
           </strong>
 
           <span>Clientes</span>
 
         </ion-card-content>
-
       </ion-card>
 
-      <!-- Agendamentos -->
+      <!-- Total de agendamentos -->
       <ion-card class="indicador-card">
-
         <ion-card-content>
 
           <strong>
-            {{ profissional().totalAgendamentos }}
+            {{
+            carregandoIndicadores()
+            ? '...'
+            : erroIndicadores()
+            ? '—'
+            : profissional().totalAgendamentos
+            }}
           </strong>
 
           <span>Agendamentos</span>
 
         </ion-card-content>
-
-      </ion-card>
-
-      <!-- Avaliação -->
-      <ion-card class="indicador-card">
-
-        <ion-card-content>
-
-          <strong>
-            {{ profissional().avaliacao }}
-          </strong>
-
-          <span>Avaliação</span>
-
-        </ion-card-content>
-
       </ion-card>
 
     </div>
+
+    @if (erroIndicadores()) {
+    <p class="erro-indicadores">
+      {{ erroIndicadores() }}
+    </p>
+    }
+
 
     <!-- Informações pessoais -->
     <section class="secao-perfil">

@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true" class="pagina">
+
+  <div class="container">
+
+    <div class="cartao">
+
+      <div class="cabecalho">
+        <h1>Recuperar senha</h1>
+
+        <p>
+          Informe o e-mail cadastrado na sua conta
+          profissional para receber um link de
+          redefinição de senha.
+        </p>
+      </div>
+
+      <form (ngSubmit)="enviarLink()">
+
+        <ion-input label="E-mail" labelPlacement="stacked" fill="outline" type="email" name="email"
+          placeholder="Digite seu e-mail" autocomplete="email" [(ngModel)]="email" [disabled]="enviando()" required>
+        </ion-input>
+
+        @if (erro()) {
+        <p class="mensagem erro" role="alert">
+          {{ erro() }}
+        </p>
+        }
+
+        @if (mensagem()) {
+        <p class="mensagem sucesso" role="status">
+          {{ mensagem() }}
+        </p>
+        }
+
+        <ion-button class="botao-enviar" type="submit" expand="block" [disabled]="enviando()">
+
+          @if (enviando()) {
+          <ion-spinner name="crescent"></ion-spinner>
+          }
+
+          {{ enviando() ? 'Enviando...' : 'Enviar link de recuperação' }}
+
+        </ion-button>
+
+      </form>
+
+      <ion-button class="botao-voltar" fill="clear" expand="block" (click)="voltarLogin()">
+        Voltar para o login
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

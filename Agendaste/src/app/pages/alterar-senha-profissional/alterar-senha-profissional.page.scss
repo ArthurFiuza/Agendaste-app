@@ -1,0 +1,137 @@
+.pagina-alterar-senha {
+    --background: #f7f8fc;
+}
+
+.container {
+  position: relative;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 24px;
+  box-sizing: border-box;
+}
+
+.cartao {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 28px 24px;
+    border-radius: 20px;
+    border: 1px solid #e6e9f0;
+}
+
+.cabecalho {
+    margin-bottom: 28px;
+
+    h1 {
+        font-size: 25px;
+        font-weight: 700;
+        color: #171b2c;
+        margin: 0 0 12px;
+    }
+
+    p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #707787;
+        margin: 0;
+    }
+}
+
+.campo-formulario {
+    margin-bottom: 20px;
+
+    label {
+        display: block;
+        color: #171b2c;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+}
+
+ion-input {
+    --color: #171b2c;
+    --placeholder-color: #707787;
+    --highlight-color-focused: #cf25dc;
+    --border-color: #dce2ea;
+}
+
+.dica {
+    font-size: 12px;
+    color: #707787;
+    margin: 7px 0 0;
+}
+
+.botao-salvar {
+    margin-top: 26px;
+    height: 48px;
+
+    --background: #cf25dc;
+    --background-hover: #b81dc5;
+    --color: #ffffff;
+    --border-radius: 12px;
+
+    font-weight: 600;
+    text-transform: none;
+}
+
+.botao-voltar {
+    margin-top: 12px;
+
+    --color: #171b2c;
+
+    font-size: 14px;
+    text-transform: none;
+}
+
+ion-spinner {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+}
+
+.mensagem {
+    margin-top: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.erro {
+    background: #fff0f0;
+    color: #c62828;
+}
+
+.sucesso {
+    background: #edf8f0;
+    color: #24743b;
+}
+
+.botao-voltar-seta {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+
+    width: 42px;
+    height: 42px;
+    margin: 0;
+
+    --background: #ffffff;
+    --color: #171b2c;
+    --border-radius: 50%;
+
+    --border-style: solid;
+    --border-width: 1px;
+    --border-color: #dce2ea;
+
+    --padding-start: 0;
+    --padding-end: 0;
+
+    ion-icon {
+        font-size: 22px;
+    }
+}

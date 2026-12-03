@@ -1,0 +1,114 @@
+<ion-content [fullscreen]="true" class="pagina-detalhes-cliente">
+
+  <div class="detalhes-container">
+
+    <!-- Cabeçalho -->
+    <div class="cabecalho">
+
+      <ion-button class="botao-voltar" type="button" aria-label="Voltar para clientes" (click)="voltar()">
+
+        <ion-icon name="arrow-back-outline" slot="icon-only">
+        </ion-icon>
+
+      </ion-button>
+
+      <h1>Detalhes do Cliente</h1>
+
+    </div>
+
+    <!-- Carregamento -->
+    @if (carregando()) {
+
+    <div class="estado-pagina">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Carregando informações...</p>
+    </div>
+
+    } @else if (erro()) {
+
+    <div class="estado-pagina">
+      <p class="texto-erro">{{ erro() }}</p>
+    </div>
+
+    } @else if (cliente(); as dados) {
+
+    <!-- Identidade do cliente -->
+    <div class="cliente-perfil">
+
+      <div class="avatar-cliente">
+        {{ iniciais() }}
+      </div>
+
+      <h2>{{ dados.nome }}</h2>
+
+      <p>Cliente cadastrado</p>
+
+    </div>
+
+    <!-- Informações pessoais -->
+    <section class="cartao-detalhes">
+
+      <h3>Informações pessoais</h3>
+
+      <div class="campo-detalhe">
+        <span>Nome completo</span>
+        <strong>
+          {{ dados.nome || 'Não informado' }}
+        </strong>
+      </div>
+
+      <div class="campo-detalhe">
+        <span>E-mail</span>
+        <strong>
+          {{ dados.email || 'Não informado' }}
+        </strong>
+      </div>
+
+      <div class="campo-detalhe">
+        <span>CPF</span>
+        <strong>
+          {{ formatarCpf(dados.cpf) }}
+        </strong>
+      </div>
+
+      <div class="campo-detalhe">
+        <span>Telefone</span>
+        <strong>
+          {{ dados.telefone || 'Não informado' }}
+        </strong>
+      </div>
+
+      <div class="campo-detalhe ultimo">
+        <span>Data de nascimento</span>
+        <strong>
+          {{ dados.dataNascimento || 'Não informado' }}
+        </strong>
+      </div>
+
+    </section>
+
+    <!-- Observações -->
+    <section class="cartao-detalhes">
+
+      <h3>Observações</h3>
+
+      <p class="texto-observacoes">
+        {{
+        dados.observacoes ||
+        'Nenhuma observação cadastrada.'
+        }}
+      </p>
+
+    </section>
+
+    } @else {
+
+    <div class="estado-pagina">
+      <p>Cliente não encontrado.</p>
+    </div>
+
+    }
+
+  </div>
+
+</ion-content>

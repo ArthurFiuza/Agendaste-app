@@ -20,6 +20,7 @@ declare module 'firebase/auth' {
   export interface Auth {
     currentUser: User | null;
     authStateReady(): Promise<void>;
+     languageCode: string | null;
   }
 
   export function getAuth(app?: any): Auth;
@@ -29,7 +30,25 @@ declare module 'firebase/auth' {
   export function signOut(auth: Auth): Promise<void>;
   export function signInAnonymously(auth: Auth): Promise<UserCredential>;
   export function onAuthStateChanged(auth: Auth, nextOrObserver: (user: User | null) => void): () => void;
+  export function sendPasswordResetEmail( auth: object, email: string ): Promise<void>;
+
+  export interface AuthCredential {}
+
+  export class EmailAuthProvider {
+    static credential(
+      email: string,
+      password: string
+    ): AuthCredential;
+  }
+
+  // Verificar novamente a senha atual
+  export function reauthenticateWithCredential(user: User,credential: AuthCredential): Promise<UserCredential>;
+
+  // Alterar senha do usuário autenticado
+  export function updatePassword(user: User,newPassword: string): Promise<void>;
+  
 }
+
 
 declare module 'firebase/firestore' {
   export interface DocumentData {
@@ -80,4 +99,5 @@ declare module 'firebase/firestore' {
   ): Promise<T>;
   export function serverTimestamp(): any;
   export function arrayUnion(...elements: any[]): any;
+  
 }

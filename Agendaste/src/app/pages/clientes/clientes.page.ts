@@ -219,12 +219,14 @@ export class ClientesPage {
   // DETALHES DO CLIENTE
   // =====================================
 
-  consultarCliente(cliente: Cliente): void {
+  
+consultarCliente(cliente: Cliente): void {
+  this.router.navigate([
+    '/detalhes-cliente',
+    cliente.id
+  ]);
+}
 
-    this.exibirMensagem(
-      `Detalhes de ${cliente.nome} serão implementados depois.`
-    );
-  }
 
   // =====================================
   // ABRIR FORMULÁRIO NOVO CLIENTE

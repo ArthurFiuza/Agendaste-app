@@ -79,6 +79,31 @@ export class EditarPerfilProfissionalPage {
   carregando = false;
   salvando = false;
 
+
+  get iniciaisProfissional(): string {
+    const nome = this.perfil.nome?.trim() || '';
+
+    if (!nome) {
+      return '?';
+    }
+
+    const partes = nome.split(/\s+/);
+
+    const primeiraInicial = partes[0].charAt(0);
+
+    if (partes.length === 1) {
+      return primeiraInicial.toUpperCase();
+    }
+
+    const ultimaInicial =
+      partes[partes.length - 1].charAt(0);
+
+    return (
+      primeiraInicial + ultimaInicial
+    ).toUpperCase();
+  }
+
+
   constructor(
     private router: Router,
     private profissionaisService: ProfissionaisService,

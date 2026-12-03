@@ -149,10 +149,8 @@ export class LoginPage {
   }
 
   recuperarSenha(): void {
-    this.exibirMensagem(
-      'A recuperação de senha será implementada depois.'
-    );
-  }
+  this.router.navigateByUrl('/esqueci-senha');
+}
 
   consultarAgendamentos(): void {
     this.router.navigateByUrl('/login-cliente');

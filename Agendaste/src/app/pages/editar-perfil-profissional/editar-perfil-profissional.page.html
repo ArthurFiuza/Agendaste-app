@@ -26,21 +26,26 @@
   <div class="editar-perfil-container">
 
     <!-- Foto de Perfil -->
+
+    <!-- Avatar do Profissional -->
     <div class="photo-section">
 
       <div class="avatar-container">
 
-        <img src="assets/images/doctor-avatar.png" alt="Foto de perfil" class="profile-avatar" />
+        <div class="avatar-iniciais" role="img" [attr.aria-label]="'Avatar de ' + (perfil.nome || 'profissional')">
+
+          {{ iniciaisProfissional }}
+
+        </div>
 
       </div>
 
-      <ion-button fill="clear" size="small" class="change-photo-btn" (click)="alterarFoto()">
-
-        Alterar foto de perfil
-
-      </ion-button>
+      <p class="avatar-descricao">
+        Perfil profissional
+      </p>
 
     </div>
+
 
     @if (carregando) {
     <p class="ion-text-center">

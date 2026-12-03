@@ -116,7 +116,7 @@ export const routes: Routes = [
   },
 
   // ==========================================
-  // EDITAR PERFIL PROFISSIONAL
+  // EDITAR AREA PERFIL PROFISSIONAL
   // ==========================================
 
   {
@@ -127,6 +127,17 @@ export const routes: Routes = [
         './pages/editar-perfil-profissional/editar-perfil-profissional.page'
       ).then(m => m.EditarPerfilProfissionalPage)
   },
+
+
+  {
+    path: 'alterar-senha-profissional',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import(
+        './pages/alterar-senha-profissional/alterar-senha-profissional.page'
+      ).then(m => m.AlterarSenhaProfissionalPage)
+  },
+
 
   // ==========================================
   // ÁREA DO CLIENTE
@@ -176,6 +187,28 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./profissionais/profissionais.page')
         .then(m => m.ProfissionaisPage)
-  }
+  },
+  {
+    path: 'esqueci-senha',
+    loadComponent: () =>
+      import('./pages/esqueci-senha/esqueci-senha.page')
+        .then(m => m.EsqueciSenhaPage)
+  },
+
+  {
+    path: 'detalhes-cliente/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import(
+        './pages/detalhes-cliente/detalhes-cliente.page'
+      ).then(m => m.DetalhesClientePage)
+  },
+
+
+
+
+
+
+
 
 ];
