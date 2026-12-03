@@ -1,6 +1,6 @@
 
 .pagina {
-  --background: #f7f8fc;
+  --background: var(--app-bg-main);
 }
 
 .container {
@@ -14,10 +14,10 @@
 .cartao {
   width: 100%;
   max-width: 430px;
-  background: #ffffff;
+  background: var(--app-card-bg);
   border-radius: 20px;
   padding: 28px 24px;
-  border: 1px solid #e6e9f0;
+  border: 1px solid var(--app-border-color);
 }
 
 .cabecalho {
@@ -26,30 +26,30 @@
   h1 {
     font-size: 25px;
     font-weight: 700;
-    color: #171b2c;
+    color: var(--app-text-dark);
     margin: 0 0 12px;
   }
 
   p {
     font-size: 14px;
     line-height: 1.6;
-    color: #707787;
+    color: var(--app-text-muted);
     margin: 0;
   }
 }
 
 ion-input {
- --color: #171b2c;
-  --placeholder-color: #707787;
-  --highlight-color-focused: #cf25dc;
+ --color: var(--app-text-dark);
+  --placeholder-color: var(--app-text-muted);
+  --highlight-color-focused: var(--app-primary-purple);
 }
 
 .botao-enviar {
   margin-top: 24px;
   height: 48px;
 
-  --background: #cf25dc;
-  --background-hover: #b81dc5;
+  --background: var(--app-primary-purple);
+  --background-hover: var(--app-primary-purple-active);
   --color: #ffffff;
   --border-radius: 12px;
 
@@ -60,7 +60,7 @@ ion-input {
 .botao-voltar {
   margin-top: 12px;
 
-  --color: #171b2c;
+  --color: var(--app-text-dark);
 
   font-size: 14px;
   text-transform: none;

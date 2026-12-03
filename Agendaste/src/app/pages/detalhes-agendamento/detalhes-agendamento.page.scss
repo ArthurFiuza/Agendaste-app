@@ -1,10 +1,10 @@
-$primary-purple: #d04bfa;
-$bg-main: #f8fafc;
-$text-dark: #0f172a;
-$text-muted: #475569;
-$label-muted: #94a3b8;
-$card-bg: #ffffff;
-$border-color: #e2e8f0;
+$primary-purple: var(--app-primary-purple);
+$bg-main: var(--app-bg-main);
+$text-dark: var(--app-text-dark);
+$text-muted: var(--app-text-muted);
+$label-muted: var(--app-label-muted);
+$card-bg: var(--app-card-bg);
+$border-color: var(--app-border-color);
 $danger-red: #ef4444;
 
 // Cores dos Badges

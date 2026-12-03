@@ -3,8 +3,8 @@
 ========================================== */
 
 .pagina-novo-cliente {
-    --background: #f7f8fc;
-    --color: #171b2c;
+    --background: var(--app-bg-main);
+    --color: var(--app-text-dark);
 }
 
 .cadastro-container {
@@ -33,7 +33,7 @@
     h1 {
         font-size: 19px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 0;
     }
 }
@@ -45,11 +45,11 @@
     height: 42px;
     margin: 0;
 
-    --background: #ffffff;
-    --color: #171b2c;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
     --border-radius: 50%;
-    --border-color: #dce2ea;
+    --border-color: var(--app-border-color);
     --border-style: solid;
     --border-width: 1px;
 
@@ -86,23 +86,23 @@
     label {
         font-size: 14px;
         font-weight: 600;
-        color: #252a3a;
+        color: var(--app-text-dark);
         margin-left: 2px;
     }
 
     ion-input,
     ion-textarea {
-        --background: #ffffff;
-        --color: #252a3a;
+        --background: var(--app-card-bg);
+        --color: var(--app-text-dark);
 
-        --placeholder-color: #9399a5;
+        --placeholder-color: var(--app-label-muted);
         --placeholder-opacity: 1;
 
-        --border-color: #dcdfe6;
+        --border-color: var(--app-border-color);
         --border-radius: 12px;
 
-        --highlight-color-focused: #cf25dc;
-        --highlight-color-valid: #cf25dc;
+        --highlight-color-focused: var(--app-primary-purple);
+        --highlight-color-valid: var(--app-primary-purple);
 
         font-size: 15px;
     }
@@ -118,8 +118,8 @@
 ========================================== */
 
 ion-button.botao-salvar {
-    --background: #cf25dc;
-    --background-activated: #ac1ab8;
+    --background: var(--app-primary-purple);
+    --background-activated: var(--app-primary-purple-active);
 
     --color: #ffffff;
     --color-hover: #ffffff;

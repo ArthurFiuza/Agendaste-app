@@ -1,5 +1,5 @@
 .pagina-login {
-    --background: #f7f8fc;
+    --background: var(--app-bg-main);
 }
 
 .login-container {
@@ -23,7 +23,7 @@
         width: 70px;
         height: 70px;
         border-radius: 20px;
-        background: #cf25dc;
+        background: var(--app-primary-purple);
         color: white;
 
         display: flex;
@@ -40,13 +40,13 @@
     h1 {
         font-size: 32px;
         font-weight: 800;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 0;
     }
 
     p {
         font-size: 15px;
-        color: #707787;
+        color: var(--app-text-muted);
         margin-top: 8px;
     }
 }
@@ -61,28 +61,28 @@
     label {
         font-size: 14px;
         font-weight: 600;
-        color: #252a3a;
+        color: var(--app-text-dark);
         margin-left: 2px;
     }
 
     ion-input {
-        --background: #ffffff;
+        --background: var(--app-card-bg);
 
         // Cor do texto digitado
-        --color: #252a3a;
+        --color: var(--app-text-dark);
 
         // Cor do placeholder
-        --placeholder-color: #9399a5;
+        --placeholder-color: var(--app-label-muted);
         --placeholder-opacity: 1;
 
         // Aparência das bordas
-        --border-color: #dcdfe6;
+        --border-color: var(--app-border-color);
         --border-radius: 12px;
 
         // Cor quando o campo recebe foco
-        --highlight-color-focused: #cf25dc;
+        --highlight-color-focused: var(--app-primary-purple);
 
-        --highlight-color-valid: #cf25dc;
+        --highlight-color-valid: var(--app-primary-purple);
 
         font-size: 15px;
     }
@@ -97,7 +97,7 @@
     margin-top: -12px;
 
     ion-button {
-        --color: #cf25dc;
+        --color: var(--app-primary-purple);
         font-size: 13px;
         text-transform: none;
     }
@@ -106,8 +106,8 @@
 // Botão principal
 
 .botao-entrar {
-    --background: #cf25dc;
-    --background-activated: #ac1ab8;
+    --background: var(--app-primary-purple);
+    --background-activated: var(--app-primary-purple-active);
     --color: #ffffff;
     --border-radius: 12px;
 
@@ -124,7 +124,7 @@
     align-items: center;
     gap: 15px;
     margin: 24px 0;
-    color: #9298a5;
+    color: var(--app-text-muted);
 
     &::before,
     &::after {
@@ -138,8 +138,8 @@
 // Botões secundários
 
 .botao-secundario {
-    --border-color: #cf25dc;
-    --color: #cf25dc;
+    --border-color: var(--app-primary-purple);
+    --color: var(--app-primary-purple);
     --border-radius: 12px;
     --border-width: 1px;
 
@@ -149,8 +149,8 @@
 }
 
 .botao-cadastro {
-    --border-color: #cf25dc;
-    --color: #cf25dc;
+    --border-color: var(--app-primary-purple);
+    --color: var(--app-primary-purple);
     --border-radius: 12px;
     --border-width: 1px;
 

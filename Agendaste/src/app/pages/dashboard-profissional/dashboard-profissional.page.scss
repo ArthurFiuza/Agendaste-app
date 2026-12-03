@@ -1,8 +1,8 @@
 /* Conteúdo principal */
 
 .pagina-dashboard {
-    --background: #f7f8fc;
-    --color: #171b2c;
+    --background: var(--app-bg-main);
+    --color: var(--app-text-dark);
 }
 
 .dashboard-container {
@@ -25,13 +25,13 @@
     h1 {
         font-size: 25px;
         font-weight: 800;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 0 0 7px;
     }
 
     p {
         font-size: 14px;
-        color: #707787;
+        color: var(--app-text-muted);
         margin: 0;
         text-transform: capitalize;
     }
@@ -46,7 +46,7 @@
         width: 100%;
         height: 100%;
         border-radius: 50%;
-        background: #f0ddf5;
+        background: var(--app-primary-purple-soft);
         color: #9d20ae;
 
         display: flex;
@@ -68,15 +68,15 @@
 }
 
 .indicador-card {
-    --background: #ffffff;
+    --background: var(--app-card-bg);
     box-shadow: none;
-    border: 1px solid #e0e5ed;
+    border: 1px solid var(--app-border-color);
     border-radius: 15px;
     margin: 0;
     min-width: 0;
 
     &.destaque {
-        --background: #edf8ff;
+        --background: var(--app-card-highlight-bg);
     }
 
     ion-card-content {
@@ -86,13 +86,13 @@
     p {
         min-height: 32px;
         margin: 0 0 8px;
-        color: #525d70;
+        color: var(--app-text-muted);
         font-size: 12px;
         font-weight: 500;
     }
 
     h2 {
-        color: #171b2c;
+        color: var(--app-text-dark);
         font-size: 28px;
         font-weight: 800;
         margin: 0;
@@ -103,7 +103,7 @@
 
 .secao-agendamentos {
     h2 {
-        color: #171b2c;
+        color: var(--app-text-dark);
         font-size: 21px;
         font-weight: 800;
         margin: 0 0 20px;
@@ -117,10 +117,10 @@
 }
 
 .agendamento-card {
-    --background: #ffffff;
+    --background: var(--app-card-bg);
 
     margin: 0;
-    border: 1px solid #e0e5ed;
+    border: 1px solid var(--app-border-color);
     border-radius: 16px;
     box-shadow: none;
 
@@ -138,7 +138,7 @@
     min-width: 0;
 
     h3 {
-        color: #171b2c;
+        color: var(--app-text-dark);
         font-size: 16px;
         font-weight: 700;
         margin: 0 0 6px;
@@ -151,15 +151,15 @@
     align-items: center;
     gap: 8px;
 
-    color: #647084;
+    color: var(--app-text-muted);
     font-size: 14px;
 
     .separador {
-        color: #94a3b8;
+        color: var(--app-label-muted);
     }
 
     .horario {
-        color: #cf25dc;
+        color: var(--app-primary-purple);
         font-weight: 600;
     }
 }
@@ -230,7 +230,7 @@
   padding: 30px 16px;
 
   p {
-    color: #707787;
+    color: var(--app-text-muted);
     font-size: 14px;
     margin: 0;
   }

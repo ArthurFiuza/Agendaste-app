@@ -1,10 +1,10 @@
-$primary-purple: #d04bfa;
-$bg-main: #f8fafc;
-$text-dark: #1e293b;
-$text-muted: #475569;
-$input-bg: #ffffff;
-$icon-color: #94a3b8;
-$border-color: #e2e8f0;
+$primary-purple: var(--app-primary-purple);
+$bg-main: var(--app-bg-main);
+$text-dark: var(--app-text-dark);
+$text-muted: var(--app-text-muted);
+$input-bg: var(--app-card-bg);
+$icon-color: var(--app-label-muted);
+$border-color: var(--app-border-color);
 
 ion-header {
   background-color: $bg-main;
@@ -78,8 +78,8 @@ ion-content {
     align-items: center;
     justify-content: center;
 
-    background: #f4dcf8;
-    color: #b320c0;
+    background: var(--app-primary-purple-soft);
+    color: var(--app-primary-purple);
 
     border-radius: 50%;
 
@@ -87,7 +87,7 @@ ion-content {
     font-weight: 700;
     letter-spacing: 1px;
 
-    border: 2px solid #ead0ee;
+    border: 2px solid var(--app-border-color);
   }
 
   .avatar-descricao {
@@ -95,7 +95,7 @@ ion-content {
 
     font-size: 14px;
     font-weight: 500;
-    color: #707787;
+    color: var(--app-text-muted);
   }
 }
 

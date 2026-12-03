@@ -26,12 +26,19 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 /**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
+ * Global application colors are defined in src/theme/variables.scss.
  */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+body {
+  background: var(--app-bg-main);
+  color: var(--app-text-dark);
+}
+
+ion-content {
+  --background: var(--app-bg-main);
+  --color: var(--app-text-dark);
+}
+
+ion-toggle {
+  --track-checked: var(--app-primary-purple);
+}

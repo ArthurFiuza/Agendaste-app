@@ -7,13 +7,13 @@
   display: block;
   width: 100%;
   height: 100%;
-  background-color: #f7f8fc;
+  background-color: var(--app-bg-main);
 }
 
 ion-tabs {
   width: 100%;
   height: 100%;
-  background: #f7f8fc;
+  background: var(--app-bg-main);
 }
 
 /* ==========================================
@@ -27,10 +27,10 @@ ion-tab-bar {
   box-sizing: border-box;
 
   /* Fundo padrão do Agendaste? */
-  --background: #f7f8fc;
+  --background: var(--app-bg-main);
   --border: 0;
 
-  background: #f7f8fc;
+  background: var(--app-bg-main);
 
   /* Remove linhas e sombras */
   border: none !important;
@@ -59,11 +59,11 @@ ion-tab-button {
   max-width: 105px;
 
   /* Cores */
-  --background: #f7f8fc;
-  --background-focused: #f7f8fc;
+  --background: var(--app-bg-main);
+  --background-focused: var(--app-bg-main);
 
-  --color: #707787;
-  --color-selected: #cf25dc;
+  --color: var(--app-text-muted);
+  --color-selected: var(--app-primary-purple);
 
   /* Remove bordas e sombras */
   border: none;

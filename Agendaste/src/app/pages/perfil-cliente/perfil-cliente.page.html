@@ -88,6 +88,23 @@
       </div>
     </div>
 
+    <!-- Aparência -->
+    <div class="section-group">
+      <span class="section-label">APARÊNCIA</span>
+
+      <div class="card-box action-row appearance-row">
+        <div class="action-left">
+          <ion-icon name="moon-outline" class="row-icon-dark"></ion-icon>
+          <span class="action-label">Modo Escuro</span>
+        </div>
+        <ion-toggle
+          aria-label="Modo Escuro"
+          [checked]="temaService.temaEscuro()"
+          (ionChange)="temaService.definirTema($event.detail.checked)">
+        </ion-toggle>
+      </div>
+    </div>
+
     <!-- Botão Sair da conta -->
     <div class="logout-group">
       <ion-button expand="block" fill="outline" class="btn-logout" (click)="sair()">

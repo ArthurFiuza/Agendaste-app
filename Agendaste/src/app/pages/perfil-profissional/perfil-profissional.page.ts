@@ -1,4 +1,4 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 import {
@@ -11,7 +11,8 @@ import {
   IonLabel,
   IonIcon,
   IonButton,
-  IonToast
+  IonToast,
+  IonToggle
 } from '@ionic/angular';
 
 import { addIcons } from 'ionicons';
@@ -23,7 +24,8 @@ import {
   createOutline,
   notificationsOutline,
   keyOutline,
-  logOutOutline
+  logOutOutline,
+  moonOutline
 } from 'ionicons/icons';
 
 import { AuthService } from '../../services/auth.service';
@@ -39,6 +41,7 @@ import {
 import {
   AgendamentosService
 } from '../../services/agendamentos.service';
+import { TemaService } from '../../services/tema.service';
 
 
 
@@ -68,10 +71,13 @@ interface Profissional {
     IonLabel,
     IonIcon,
     IonButton,
-    IonToast
+    IonToast,
+    IonToggle
   ]
 })
 export class PerfilProfissionalPage {
+
+  readonly temaService = inject(TemaService);
 
   // Dados do profissional
   profissional = signal<Profissional>({
@@ -139,7 +145,8 @@ export class PerfilProfissionalPage {
       createOutline,
       notificationsOutline,
       keyOutline,
-      logOutOutline
+      logOutOutline,
+      moonOutline
     });
 
   }

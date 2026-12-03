@@ -3,8 +3,8 @@
 ========================================== */
 
 .pagina-perfil {
-    --background: #f7f8fc;
-    --color: #171b2c;
+    --background: var(--app-bg-main);
+    --color: var(--app-text-dark);
 }
 
 .perfil-container {
@@ -20,7 +20,7 @@
 .titulo-pagina {
     font-size: 22px;
     font-weight: 800;
-    color: #171b2c;
+    color: var(--app-text-dark);
 
     margin: 0 0 30px;
 }
@@ -40,14 +40,14 @@
     h2 {
         font-size: 21px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
 
         margin: 16px 0 6px;
     }
 
     p {
         font-size: 14px;
-        color: #707787;
+        color: var(--app-text-muted);
         margin: 0;
     }
 }
@@ -58,7 +58,7 @@
     width: 96px;
     height: 96px;
 
-    border: 4px solid #ffffff;
+    border: 4px solid var(--app-card-bg);
     border-radius: 50%;
 
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
@@ -72,8 +72,8 @@
         justify-content: center;
 
         border-radius: 50%;
-        background: #f4dcf8;
-        color: #b320c0;
+        background: var(--app-primary-purple-soft);
+        color: var(--app-primary-purple);
 
         font-size: 30px;
         font-weight: 700;
@@ -100,11 +100,11 @@
 }
 
 .indicador-card {
-    --background: #ffffff;
-    --color: #171b2c;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
     margin: 0;
-    border: 1px solid #e0e5ed;
+    border: 1px solid var(--app-border-color);
     border-radius: 15px;
     box-shadow: none;
 
@@ -121,13 +121,13 @@
     strong {
         font-size: 25px;
         font-weight: 800;
-        color: black;
+        color: var(--app-text-dark);
     }
 
     span {
         font-size: 12px;
         font-weight: 500;
-        color: #707787;
+        color: var(--app-text-muted);
     }
 }
 
@@ -141,7 +141,7 @@
     h2 {
         font-size: 17px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
 
         margin: 0 0 16px;
     }
@@ -163,22 +163,22 @@
 /* Informações pessoais */
 
 .item-perfil {
-    --background: #ffffff;
-    --color: #252a3a;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
     --padding-start: 16px;
     --inner-padding-end: 16px;
     --inner-border-width: 0;
     --min-height: 72px;
 
-    border: 1px solid #e0e5ed;
+    border: 1px solid var(--app-border-color);
     border-radius: 14px;
 
     overflow: hidden;
 
     ion-icon {
         font-size: 22px;
-        color: black;
+        color: var(--app-text-dark);
         margin-right: 16px;
     }
 
@@ -187,14 +187,14 @@
 
         p {
             font-size: 12px;
-            color: #9399a5;
+            color: var(--app-label-muted);
             margin-bottom: 5px;
         }
 
         h3 {
             font-size: 14px;
             font-weight: 500;
-            color: #252a3a;
+            color: var(--app-text-dark);
             margin: 0;
             white-space: normal;
         }
@@ -206,30 +206,30 @@
 ========================================== */
 
 .item-configuracao {
-    --background: #ffffff;
-    --background-activated: #fbedfe;
-    --color: #252a3a;
+    --background: var(--app-card-bg);
+    --background-activated: var(--app-primary-purple-soft);
+    --color: var(--app-text-dark);
 
     --padding-start: 16px;
     --inner-padding-end: 16px;
     --inner-border-width: 0;
     --min-height: 62px;
 
-    border: 1px solid #e0e5ed;
+    border: 1px solid var(--app-border-color);
     border-radius: 14px;
 
     overflow: hidden;
 
     ion-icon {
         font-size: 22px;
-        color: black;
+        color: var(--app-text-dark);
         margin-right: 16px;
     }
 
     ion-label {
         font-size: 15px;
         font-weight: 600;
-        color: #252a3a;
+        color: var(--app-text-dark);
     }
 }
 

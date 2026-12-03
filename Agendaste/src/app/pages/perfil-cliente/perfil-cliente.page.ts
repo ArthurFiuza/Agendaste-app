@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, signal } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -10,7 +10,8 @@ import {
   IonIcon,
   IonLabel,
   IonButton,
-  IonToast
+  IonToast,
+  IonToggle
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -25,12 +26,14 @@ import {
   gitNetworkOutline,
   personOutline,
   cardOutline,
-  calendarClearOutline
+  calendarClearOutline,
+  moonOutline
 } from 'ionicons/icons';
 import {
   ClienteAuthService,
   ClienteLogado
 } from '../../services/cliente-auth.service';
+import { TemaService } from '../../services/tema.service';
 
 @Component({
   selector: 'app-perfil-cliente',
@@ -46,12 +49,14 @@ import {
     IonLabel,
     IonButton,
     IonToast,
+    IonToggle,
     CommonModule,
     FormsModule
   ]
 })
 export class PerfilClientePage implements OnInit {
 
+  readonly temaService = inject(TemaService);
   cliente = signal<ClienteLogado | null>(null);
   toastAberto: boolean = false;
   mensagemToast: string = '';
@@ -73,7 +78,8 @@ export class PerfilClientePage implements OnInit {
       gitNetworkOutline,
       personOutline,
       cardOutline,
-      calendarClearOutline
+      calendarClearOutline,
+      moonOutline
     });
   }
 

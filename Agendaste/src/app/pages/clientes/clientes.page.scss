@@ -3,8 +3,8 @@
 ========================================== */
 
 .pagina-clientes {
-  --background: #f7f8fc;
-  --color: #171b2c;
+  --background: var(--app-bg-main);
+  --color: var(--app-text-dark);
 }
 
 .clientes-container {
@@ -16,7 +16,7 @@
 .titulo-clientes {
   font-size: 21px;
   font-weight: 800;
-  color: #171b2c;
+  color: var(--app-text-dark);
 
   margin: 0 0 24px;
   padding: 0;
@@ -27,8 +27,8 @@
 ========================================== */
 
 .busca-container {
-  background: #ffffff;
-  border: 1px solid #e0e5ed;
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-border-color);
   border-radius: 14px;
 
   overflow: hidden;
@@ -37,12 +37,12 @@
   ion-searchbar {
     padding: 0;
 
-    --background: #ffffff;
-    --color: #252a3a;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
-    --placeholder-color: #9399a5;
-    --icon-color: #9399a5;
-    --clear-button-color: #707787;
+    --placeholder-color: var(--app-label-muted);
+    --icon-color: var(--app-label-muted);
+    --clear-button-color: var(--app-text-muted);
 
     --box-shadow: none;
     --border-radius: 14px;
@@ -64,17 +64,17 @@
 /* Cartões */
 
 .cliente-card {
-  --background: #ffffff;
-  --color: #171b2c;
+  --background: var(--app-card-bg);
+  --color: var(--app-text-dark);
 
   --border-radius: 16px;
   --padding-start: 18px;
   --inner-padding-end: 16px;
   --min-height: 88px;
 
-  --background-activated: #f9eafa;
+  --background-activated: var(--app-primary-purple-soft);
 
-  border: 1px solid #e0e5ed;
+  border: 1px solid var(--app-border-color);
   border-radius: 16px;
 
   overflow: hidden;
@@ -98,7 +98,7 @@
   .iniciais {
     font-size: 15px;
     font-weight: 700;
-    color: #171b2c;
+    color: var(--app-text-dark);
   }
 }
 
@@ -128,13 +128,13 @@
   h2 {
     font-size: 16px;
     font-weight: 700;
-    color: #171b2c;
+    color: var(--app-text-dark);
     margin: 0 0 6px;
   }
 
   p {
     font-size: 13px;
-    color: #707787;
+    color: var(--app-text-muted);
     margin: 0;
   }
 }
@@ -153,14 +153,14 @@
 
   span {
     font-size: 11px;
-    color: #9399a5;
+    color: var(--app-label-muted);
     margin-bottom: 5px;
   }
 
   strong {
     font-size: 13px;
     font-weight: 500;
-    color: #525d70;
+    color: var(--app-text-muted);
   }
 }
 
@@ -174,19 +174,19 @@
 
   ion-icon {
     font-size: 42px;
-    color: #9399a5;
+    color: var(--app-label-muted);
     margin-bottom: 12px;
   }
 
   h3 {
     font-size: 17px;
-    color: #171b2c;
+    color: var(--app-text-dark);
     margin: 0 0 8px;
   }
 
   p {
     font-size: 13px;
-    color: #707787;
+    color: var(--app-text-muted);
     margin: 0;
   }
 }
@@ -196,7 +196,7 @@
 ========================================== */
 
 ion-footer.rodape-clientes {
-  background: #f7f8fc;
+  background: var(--app-bg-main);
 
   border: none !important;
   box-shadow: none !important;
@@ -211,7 +211,7 @@ ion-footer.rodape-clientes {
   }
 
   ion-toolbar {
-    --background: #f7f8fc;
+    --background: var(--app-bg-main);
 
     --border-width: 0;
     --border-color: transparent;
@@ -220,7 +220,7 @@ ion-footer.rodape-clientes {
     --padding-top: 10px;
     --padding-bottom: 16px;
 
-    background: #f7f8fc;
+    background: var(--app-bg-main);
 
     border: none !important;
     box-shadow: none !important;
@@ -240,8 +240,8 @@ ion-footer.rodape-clientes {
 ========================================== */
 
 ion-button.botao-novo-cliente {
-  --background: #cf25dc;
-  --background-activated: #ac1ab8;
+  --background: var(--app-primary-purple);
+  --background-activated: var(--app-primary-purple-active);
 
   --color: #ffffff;
   --color-hover: #ffffff;

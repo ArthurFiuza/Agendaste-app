@@ -1,11 +1,11 @@
-$primary-purple: #d04bfa;
-$primary-purple-soft: #f3e8ff;
-$bg-main: #f8fafc;
-$text-dark: #0f172a;
-$text-muted: #64748b;
-$label-muted: #94a3b8;
-$card-bg: #ffffff;
-$border-color: #e2e8f0;
+$primary-purple: var(--app-primary-purple);
+$primary-purple-soft: var(--app-primary-purple-soft);
+$bg-main: var(--app-bg-main);
+$text-dark: var(--app-text-dark);
+$text-muted: var(--app-text-muted);
+$label-muted: var(--app-label-muted);
+$card-bg: var(--app-card-bg);
+$border-color: var(--app-border-color);
 
 ion-header,
 ion-content {
@@ -75,7 +75,7 @@ ion-searchbar {
       height: 48px;
       border-radius: 50%;
       background-color: $primary-purple-soft;
-      border: 1px solid rgba($primary-purple, 0.25);
+      border: 1px solid color-mix(in srgb, var(--app-primary-purple) 25%, transparent);
       display: flex;
       align-items: center;
       justify-content: center;

@@ -9,7 +9,7 @@ ion-header.cabecalho-cadastro {
   }
 
   ion-toolbar:last-of-type {
-    --background: #f7f8fc;
+    --background: var(--app-bg-main);
     --border-width: 0 !important;
     --border-color: transparent;
     --box-shadow: none;
@@ -36,11 +36,11 @@ ion-header.cabecalho-cadastro {
     height: 40px;
     margin: 0;
 
-    --background: #ffffff;
-    --color: #171b2c;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
     --border-radius: 50%;
-    --border-color: #dce2ea;
+    --border-color: var(--app-border-color);
     --border-style: solid;
     --border-width: 1px;
 
@@ -61,14 +61,14 @@ ion-header.cabecalho-cadastro {
   .titulo-pagina {
     font-size: 17px;
     font-weight: 700;
-    color: #171b2c;
+    color: var(--app-text-dark);
   }
 }
 
 /* Conteúdo */
 
 .pagina-cadastro {
-  --background: #f7f8fc;
+  --background: var(--app-bg-main);
 }
 
 .cadastro-container {
@@ -86,13 +86,13 @@ ion-header.cabecalho-cadastro {
   h2 {
     font-size: 22px;
     font-weight: 700;
-    color: #252a3a;
+    color: var(--app-text-dark);
     margin-bottom: 8px;
   }
 
   p {
     font-size: 14px;
-    color: #707787;
+    color: var(--app-text-muted);
     line-height: 1.5;
     margin: 0;
   }
@@ -116,23 +116,23 @@ ion-header.cabecalho-cadastro {
   label {
     font-size: 14px;
     font-weight: 600;
-    color: #252a3a;
+    color: var(--app-text-dark);
     margin-left: 2px;
   }
 
   ion-input,
   ion-select {
-    --background: #ffffff;
-    --color: #252a3a;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
-    --placeholder-color: #9399a5;
+    --placeholder-color: var(--app-label-muted);
     --placeholder-opacity: 1;
 
-    --border-color: #dcdfe6;
+    --border-color: var(--app-border-color);
     --border-radius: 12px;
 
-    --highlight-color-focused: #cf25dc;
-    --highlight-color-valid: #cf25dc;
+    --highlight-color-focused: var(--app-primary-purple);
+    --highlight-color-valid: var(--app-primary-purple);
 
     font-size: 15px;
   }
@@ -140,23 +140,23 @@ ion-header.cabecalho-cadastro {
   /* Correção da cor do ion-select */
 
   ion-select {
-    color: #252a3a;
+    color: var(--app-text-dark);
   }
 
   /* Texto da profissão selecionada */
   ion-select::part(text) {
-    color: #252a3a;
+    color: var(--app-text-dark);
   }
 
   /* Texto antes de selecionar */
   ion-select::part(placeholder) {
-    color: #9399a5;
+    color: var(--app-label-muted);
     opacity: 1;
   }
 
   /* Ícone da seta */
   ion-select::part(icon) {
-    color: #707787;
+    color: var(--app-text-muted);
     opacity: 1;
   }
 }
@@ -164,8 +164,8 @@ ion-header.cabecalho-cadastro {
 /* Botão de cadastro */
 
 .botao-criar {
-  --background: #cf25dc;
-  --background-activated: #ac1ab8;
+  --background: var(--app-primary-purple);
+  --background-activated: var(--app-primary-purple-active);
   --color: #ffffff;
   --border-radius: 12px;
 
@@ -180,7 +180,7 @@ ion-header.cabecalho-cadastro {
 /* Botão de login */
 
 .botao-login {
-  --color: #cf25dc;
+  --color: var(--app-primary-purple);
 
   font-size: 14px;
   font-weight: 600;

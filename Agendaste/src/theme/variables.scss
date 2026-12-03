@@ -1,2 +1,54 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+
+:root {
+  --app-bg-main: #f8fafc;
+  --app-card-bg: #ffffff;
+  --app-text-dark: #0f172a;
+  --app-text-muted: #64748b;
+  --app-label-muted: #94a3b8;
+  --app-border-color: #e2e8f0;
+  --app-primary-purple: #d04bfa;
+  --app-primary-purple-active: #ac1ab8;
+  --app-primary-purple-soft: #f3e8ff;
+  --app-card-highlight-bg: #edf8ff;
+
+  --ion-color-primary: var(--app-primary-purple);
+  --ion-color-primary-rgb: 208, 75, 250;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: var(--app-primary-purple-active);
+  --ion-color-primary-tint: var(--app-primary-purple);
+  --ion-background-color: var(--app-bg-main);
+  --ion-text-color: var(--app-text-dark);
+  --ion-card-background: var(--app-card-bg);
+  --ion-item-background: var(--app-card-bg);
+  --ion-toolbar-background: var(--app-bg-main);
+  --ion-tab-bar-background: var(--app-bg-main);
+  --ion-border-color: var(--app-border-color);
+}
+
+body.dark {
+  --app-bg-main: #0f172a;
+  --app-card-bg: #1e293b;
+  --app-text-dark: #f1f5f9;
+  --app-text-muted: #cbd5e1;
+  --app-label-muted: #94a3b8;
+  --app-border-color: #334155;
+  --app-primary-purple: #d966ff;
+  --app-primary-purple-active: #c04de8;
+  --app-primary-purple-soft: #3b2244;
+  --app-card-highlight-bg: var(--app-card-bg);
+
+  --ion-color-primary: var(--app-primary-purple);
+  --ion-color-primary-rgb: 217, 102, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: var(--app-primary-purple-active);
+  --ion-color-primary-tint: var(--app-primary-purple);
+  --ion-background-color: var(--app-bg-main);
+  --ion-text-color: var(--app-text-dark);
+  --ion-card-background: var(--app-card-bg);
+  --ion-item-background: var(--app-card-bg);
+  --ion-toolbar-background: var(--app-bg-main);
+  --ion-tab-bar-background: var(--app-bg-main);
+  --ion-border-color: var(--app-border-color);
+}

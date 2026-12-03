@@ -205,6 +205,26 @@
 
     </section>
 
+    <!-- Aparência -->
+    <section class="secao-perfil">
+
+      <h2>Aparência</h2>
+
+      <ion-list class="lista-perfil">
+        <ion-item class="item-configuracao" lines="none">
+          <ion-icon name="moon-outline" slot="start"></ion-icon>
+          <ion-label>Modo Escuro</ion-label>
+          <ion-toggle
+            slot="end"
+            aria-label="Modo Escuro"
+            [checked]="temaService.temaEscuro()"
+            (ionChange)="temaService.definirTema($event.detail.checked)">
+          </ion-toggle>
+        </ion-item>
+      </ion-list>
+
+    </section>
+
     <!-- Sair da conta -->
     <ion-button class="botao-sair" fill="outline" expand="block" (click)="sair()">
 

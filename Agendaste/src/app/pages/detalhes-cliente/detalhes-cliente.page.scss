@@ -1,6 +1,6 @@
 .pagina-detalhes-cliente {
-    --background: #f7f8fc;
-    --color: #171b2c;
+    --background: var(--app-bg-main);
+    --color: var(--app-text-dark);
 }
 
 .detalhes-container {
@@ -18,7 +18,7 @@
     margin-bottom: 28px;
 
     h1 {
-        color: #171b2c;
+        color: var(--app-text-dark);
         font-size: 19px;
         font-weight: 700;
         margin: 0;
@@ -30,12 +30,12 @@
     height: 42px;
     margin: 0;
 
-    --background: #ffffff;
-    --color: #171b2c;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
     --border-radius: 50%;
     --border-width: 1px;
     --border-style: solid;
-    --border-color: #dce2ea;
+    --border-color: var(--app-border-color);
     --box-shadow: none;
 
     --padding-start: 0;
@@ -59,7 +59,7 @@
     h2 {
         font-size: 22px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 14px 0 5px;
         text-align: center;
     }
@@ -67,7 +67,7 @@
     p {
         margin: 0;
         font-size: 13px;
-        color: #707787;
+        color: var(--app-text-muted);
     }
 }
 
@@ -80,9 +80,9 @@
     align-items: center;
     justify-content: center;
 
-    background: #f4dcf8;
-    border: 2px solid #ead0ee;
-    color: #b320c0;
+    background: var(--app-primary-purple-soft);
+    border: 2px solid var(--app-border-color);
+    color: var(--app-primary-purple);
 
     font-size: 30px;
     font-weight: 700;
@@ -92,8 +92,8 @@
 /* Cartões */
 
 .cartao-detalhes {
-    background: #ffffff;
-    border: 1px solid #e0e5ed;
+    background: var(--app-card-bg);
+    border: 1px solid var(--app-border-color);
     border-radius: 16px;
 
     padding: 22px;
@@ -102,7 +102,7 @@
     h3 {
         font-size: 16px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 0 0 22px;
     }
 }
@@ -117,17 +117,17 @@
     padding-bottom: 15px;
     margin-bottom: 15px;
 
-    border-bottom: 1px solid #edf0f5;
+    border-bottom: 1px solid var(--app-border-color);
 
     span {
         font-size: 12px;
-        color: #707787;
+        color: var(--app-text-muted);
     }
 
     strong {
         font-size: 14px;
         font-weight: 600;
-        color: #171b2c;
+        color: var(--app-text-dark);
 
         overflow-wrap: anywhere;
     }
@@ -142,7 +142,7 @@
 .texto-observacoes {
     margin: 0;
 
-    color: #525d70;
+    color: var(--app-text-muted);
     font-size: 14px;
     line-height: 1.6;
 
@@ -152,7 +152,7 @@
 
 .botao-editar {
     margin: 4px 0 18px;
-    --background: #b320c0;
+    --background: var(--app-primary-purple);
     --border-radius: 12px;
     --box-shadow: none;
     font-weight: 700;
@@ -161,7 +161,7 @@
 .formulario-edicao {
     ion-label {
         display: block;
-        color: #525d70;
+        color: var(--app-text-muted);
         font-size: 13px;
         font-weight: 600;
         margin-bottom: 8px;
@@ -173,11 +173,11 @@
 
     ion-input,
     ion-textarea {
-        --background: #f8f9fc;
+        --background: var(--app-card-bg);
         --border-radius: 10px;
         --padding-start: 12px;
         --padding-end: 12px;
-        border: 1px solid #e0e5ed;
+        border: 1px solid var(--app-border-color);
         border-radius: 10px;
     }
 }
@@ -207,11 +207,11 @@
     gap: 12px;
 
     ion-spinner {
-        color: #cf25dc;
+        color: var(--app-primary-purple);
     }
 
     p {
-        color: #707787;
+        color: var(--app-text-muted);
         font-size: 14px;
     }
 

@@ -3,8 +3,8 @@
 ========================================== */
 
 .pagina-agendar {
-    --background: #f7f8fc;
-    --color: #171b2c;
+    --background: var(--app-bg-main);
+    --color: var(--app-text-dark);
 }
 
 .agendar-container {
@@ -27,7 +27,7 @@
     h1 {
         font-size: 19px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 0;
     }
 }
@@ -37,11 +37,11 @@
     height: 42px;
     margin: 0;
 
-    --background: #ffffff;
-    --color: #171b2c;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-dark);
 
     --border-radius: 50%;
-    --border-color: #dce2ea;
+    --border-color: var(--app-border-color);
     --border-style: solid;
     --border-width: 1px;
 
@@ -69,37 +69,37 @@
     label {
         font-size: 14px;
         font-weight: 600;
-        color: #252a3a;
+        color: var(--app-text-dark);
     }
 
     ion-select {
-        --background: #ffffff;
-        --color: #252a3a;
+        --background: var(--app-card-bg);
+        --color: var(--app-text-dark);
 
-        --placeholder-color: #9399a5;
+        --placeholder-color: var(--app-label-muted);
         --placeholder-opacity: 1;
 
-        --border-color: #dcdfe6;
+        --border-color: var(--app-border-color);
         --border-radius: 12px;
 
-        --highlight-color-focused: #cf25dc;
-        --highlight-color-valid: #cf25dc;
+        --highlight-color-focused: var(--app-primary-purple);
+        --highlight-color-valid: var(--app-primary-purple);
 
-        color: #252a3a;
+        color: var(--app-text-dark);
         font-size: 15px;
     }
 
     ion-select::part(text) {
-        color: #252a3a;
+        color: var(--app-text-dark);
     }
 
     ion-select::part(placeholder) {
-        color: #9399a5;
+        color: var(--app-label-muted);
         opacity: 1;
     }
 
     ion-select::part(icon) {
-        color: #707787;
+        color: var(--app-text-muted);
         opacity: 1;
     }
 }
@@ -116,7 +116,7 @@
     h2 {
         font-size: 16px;
         font-weight: 700;
-        color: #171b2c;
+        color: var(--app-text-dark);
         margin: 0 0 16px;
     }
 }
@@ -132,9 +132,9 @@
 }
 
 .botao-tipo {
-    --background: #ffffff;
-    --color: #525d70;
-    --border-color: #dce2ea;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-muted);
+    --border-color: var(--app-border-color);
     --border-width: 1px;
     --border-radius: 12px;
     --box-shadow: none;
@@ -147,9 +147,9 @@
     text-transform: none;
 
     &.selecionado {
-        --background: #fbedfe;
-        --color: #cf25dc;
-        --border-color: #cf25dc;
+        --background: var(--app-primary-purple-soft);
+        --color: var(--app-primary-purple);
+        --border-color: var(--app-primary-purple);
         --border-width: 2px;
     }
 }
@@ -177,7 +177,7 @@
     gap: 2px;
 
     span {
-        color: #707787;
+        color: var(--app-text-muted);
         font-size: 12px;
         font-weight: 500;
         text-transform: capitalize;
@@ -185,7 +185,7 @@
     }
 
     ion-button {
-        --color: #cf25dc;
+        --color: var(--app-primary-purple);
         --padding-start: 3px;
         --padding-end: 3px;
 
@@ -205,8 +205,8 @@
 }
 
 .botao-dia {
-    --background: #ffffff;
-    --color: #525d70;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-muted);
     --border-radius: 12px;
     --box-shadow: none;
 
@@ -215,15 +215,15 @@
 
     &::part(native) {
         padding: 0;
-        border: 1px solid #dce2ea;
+        border: 1px solid var(--app-border-color);
     }
 
     &.selecionado {
-        --background: #fbedfe;
-        --color: #cf25dc;
+        --background: var(--app-primary-purple-soft);
+        --color: var(--app-primary-purple);
 
         &::part(native) {
-            border: 2px solid #cf25dc;
+            border: 2px solid var(--app-primary-purple);
         }
     }
 }
@@ -256,9 +256,9 @@
 }
 
 .botao-horario {
-    --background: #ffffff;
-    --color: #525d70;
-    --border-color: #dce2ea;
+    --background: var(--app-card-bg);
+    --color: var(--app-text-muted);
+    --border-color: var(--app-border-color);
     --border-width: 1px;
     --border-radius: 12px;
 
@@ -272,9 +272,9 @@
     text-transform: none;
 
     &.selecionado {
-        --background: #fbedfe;
-        --color: #cf25dc;
-        --border-color: #cf25dc;
+        --background: var(--app-primary-purple-soft);
+        --color: var(--app-primary-purple);
+        --border-color: var(--app-primary-purple);
         --border-width: 2px;
     }
 
@@ -290,8 +290,8 @@
 ========================================== */
 
 ion-button.botao-confirmar {
-    --background: #cf25dc;
-    --background-activated: #ac1ab8;
+    --background: var(--app-primary-purple);
+    --background-activated: var(--app-primary-purple-active);
 
     --color: #ffffff;
     --color-hover: #ffffff;
